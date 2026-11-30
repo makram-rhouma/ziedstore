@@ -1,13 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/server";
+import { ecrireCsv } from "@/lib/csv";
 
 export const dynamic = "force-dynamic";
-
-// Évite l'injection de formules à l'ouverture dans Excel
-const cellule = (v: unknown) => {
-  let s = String(v ?? "").replace(/\r?\n/g, " ");
-  if (/^[=+\-@]/.test(s)) s = `'${s}`;
-  return `"${s.replace(/"/g, '""')}"`;
-};
 
 /**
  * GET /admin/export/first-delivery?ids=a,b  (sélection)  ou  ?jour=AAAA-MM-JJ (colis prêts/expédiés ce jour-là)
@@ -31,7 +25,7 @@ export async function GET(req: Request) {
       Number(o.total).toFixed(3), o.items.map((i) => `${i.quantity}x ${i.product_name} ${[i.color_name, i.size].filter(Boolean).join("/")}`).join(" + "),
       o.package_count, o.note ?? "",
     ]);
-    const csv = "﻿" + [entete, ...lignes].map((l) => l.map(cellule).join(";")).join("\r\n");
+    const csv = ecrireCsv([entete, ...lignes]);
     return new Response(csv, {
       headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="first-delivery-${new Date().toISOString().slice(0, 10)}.csv"`, "Cache-Control": "no-store" },
     });

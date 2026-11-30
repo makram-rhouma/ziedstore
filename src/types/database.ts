@@ -826,6 +826,14 @@ export type Database = {
         Args: { p_items: Json; p_order_id: string; p_shipping_fee?: number }
         Returns: undefined
       }
+      apercu_promo: {
+        Args: { p_code: string; p_subtotal: number }
+        Returns: {
+          code: string
+          discount: number
+          min_order: number
+        }[]
+      }
       assign_invoice_number: { Args: { p_order_id: string }; Returns: string }
       create_order: {
         Args: {
@@ -852,6 +860,13 @@ export type Database = {
       log_call: {
         Args: { p_note?: string; p_order_id: string; p_outcome: string }
         Returns: undefined
+      }
+      meilleures_ventes: {
+        Args: { p_limit?: number }
+        Returns: {
+          product_id: string
+          quantite: number
+        }[]
       }
       track_order: {
         Args: { p_order_number: string; p_phone: string }

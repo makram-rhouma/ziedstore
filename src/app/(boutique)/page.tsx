@@ -1,4 +1,4 @@
-import { getAccueil, getProduitsCartes, IMAGE_CATEGORIE } from "@/lib/catalogue";
+import { getAccueil, getMeilleuresVentes, getProduitsCartes, IMAGE_CATEGORIE } from "@/lib/catalogue";
 import { getSettings } from "@/lib/settings";
 import { Hero } from "@/components/accueil/Hero";
 import { Avantages, AvisClients, BannierePromo } from "@/components/accueil/Sections";
@@ -14,7 +14,7 @@ export default async function Accueil() {
   const [cms, nouveautes, vedettes, s] = await Promise.all([
     getAccueil(),
     getProduitsCartes({ limite: 8 }),
-    getProduitsCartes({ limite: 4, vedette: true }),
+    getMeilleuresVentes(4),
     getSettings(),
   ]);
 

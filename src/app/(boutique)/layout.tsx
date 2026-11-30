@@ -7,6 +7,8 @@ import { WhatsApp } from "@/components/layout/WhatsApp";
 import { Intro } from "@/components/accueil/Intro";
 import { Curseur } from "@/components/motion/Curseur";
 import { FinTransition } from "@/lib/transition-vue";
+import { TiroirPanier } from "@/components/panier/TiroirPanier";
+import { Toaster } from "sonner";
 
 export default async function LayoutBoutique({ children }: { children: React.ReactNode }) {
   const s = await getSettings();
@@ -25,6 +27,8 @@ export default async function LayoutBoutique({ children }: { children: React.Rea
       <Curseur />
       <Intro />
       <FinTransition />
+      <TiroirPanier tarifs={{ seuil: Number(s.free_shipping_threshold), frais: Number(s.shipping_fee) }} />
+      <Toaster position="top-center" richColors theme="dark" toastOptions={{ style: { fontFamily: "var(--font-sans)" } }} />
     </>
   );
 }

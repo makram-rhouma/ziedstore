@@ -15,10 +15,10 @@ const useDesktop = () => useSyncExternalStore(ecouter, () => matchMedia("(min-wi
  * Tiroir à droite sur desktop, bottom sheet (glisser vers le bas pour fermer) sur mobile.
  * Focus piégé simplement : focus initial sur le panneau, Échap ferme, défilement bloqué.
  */
-export function Panneau({ ouvert, fermer, titre, children, pied, clair = false }: {
-  ouvert: boolean; fermer: () => void; titre: string; children: React.ReactNode; pied?: React.ReactNode; clair?: boolean;
+export function Panneau({ ouvert, fermer, titre, children, pied, clair = false, droite = false }: {
+  ouvert: boolean; fermer: () => void; titre: string; children: React.ReactNode; pied?: React.ReactNode; clair?: boolean; droite?: boolean;
 }) {
-  const desktop = useDesktop();
+  const desktop = useDesktop() || droite; // droite : tiroir latéral même sur mobile
   const reduit = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 

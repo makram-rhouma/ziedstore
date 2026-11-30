@@ -31,6 +31,15 @@ export async function getProduitsCartes(opts: { limite?: number; vedette?: boole
   return (data as unknown as ProduitCarte[]).map(trier);
 }
 
+/** Meilleures ventes réelles ; à défaut (boutique neuve), les produits mis en avant. */
+export async function getMeilleuresVentes(limite = 4): Promise<ProduitCarte[]> {
+  const { data: top } = await supabase.rpc("meilleures_ventes", { p_limit: limite });
+  if (!top?.length) return getProduitsCartes({ limite, vedette: true });
+  const ids = top.map((t) => t.product_id);
+  const { data } = await supabase.from("products").select(SELECT_CARTE).in("id", ids);
+  return (data as unknown as ProduitCarte[]).map(trier).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+}
+
 // ---------- Catalogue filtré ----------
 import { PAR_PAGE, TRIS, type Tri } from "@/lib/catalogue-constantes";
 export { PAR_PAGE, TRIS, type Tri };

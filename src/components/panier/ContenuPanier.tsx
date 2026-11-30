@@ -15,7 +15,7 @@ export function ProgressionLivraison({ reste, seuil }: { reste: number; seuil: n
   return (
     <div className="rounded-m bg-black/[0.04] p-4">
       <p className="mb-2 flex items-center gap-2 text-sm">
-        <Truck className="size-4 text-or-fonce" aria-hidden="true" />
+        <Truck className="size-4 text-or-sombre" aria-hidden="true" />
         {reste > 0 ? <>Plus que <b>{formatPrix(reste)}</b> pour la livraison offerte</> : <b>Livraison offerte !</b>}
       </p>
       <div className="h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Progression vers la livraison offerte">
@@ -33,7 +33,7 @@ export function CodePromo({ msg }: { msg: string | null }) {
   if (promo)
     return (
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className="flex items-center gap-2"><Tag className="size-4 text-or-fonce" /> Code <b>{promo}</b></span>
+        <span className="flex items-center gap-2"><Tag className="size-4 text-or-sombre" /> Code <b>{promo}</b></span>
         <button type="button" onClick={() => setPromo(null)} className="min-h-11 px-2 font-semibold underline underline-offset-4">Retirer</button>
         {msg && <p className="w-full text-promo" role="alert">{msg}</p>}
       </div>
@@ -76,9 +76,9 @@ export function ContenuPanier({ tarifs, auClic }: { tarifs: Tarifs; auClic?: () 
   if (!d.lignes.length)
     return (
       <div className="flex flex-col items-center gap-4 py-14 text-center">
-        <span className="grid size-20 place-items-center rounded-full bg-or/10"><ShoppingBag className="size-9 text-or-fonce" /></span>
+        <span className="grid size-20 place-items-center rounded-full bg-or/10"><ShoppingBag className="size-9 text-or-sombre" /></span>
         <p className="text-lg font-semibold">Votre panier est vide</p>
-        <p className="font-script text-3xl text-or-fonce">Marhba bik</p>
+        <p className="font-script text-3xl text-or-sombre">Marhba bik</p>
         <Link href="/boutique" onClick={auClic} className="mt-2 inline-flex h-12 items-center rounded-[12px] bg-encre px-6 font-semibold text-white">Découvrir la boutique</Link>
       </div>
     );

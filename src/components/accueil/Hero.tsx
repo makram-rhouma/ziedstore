@@ -12,18 +12,13 @@ import { DecorSaisonnier } from "@/components/decor/DecorSaisonnier";
 type Slide = Database["public"]["Tables"]["hero_slides"]["Row"];
 const DUREE = 6500;
 
-/** Titre révélé mot par mot (masque montant). */
+/** Titre révélé mot par mot (masque montant), en CSS : s'affiche avant le chargement du JavaScript. */
 function Mots({ texte, className = "", decalage = 0 }: { texte: string; className?: string; decalage?: number }) {
   return texte.split(" ").map((mot, i) => (
     <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-      <motion.span
-        className={`inline-block ${className}`}
-        initial={{ y: "110%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.7, delay: decalage + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-      >
+      <span className={`inline-block animate-[mot-monte_.7s_cubic-bezier(.22,1,.36,1)_both] ${className}`} style={{ animationDelay: `${decalage + i * 0.07}s` }}>
         {mot}&nbsp;
-      </motion.span>
+      </span>
     </span>
   ));
 }
@@ -107,9 +102,7 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
         <AnimatePresence mode="wait">
           <motion.div key={s.id} className="order-2 lg:order-1" exit={{ opacity: 0, y: -12, transition: { duration: 0.25 } }}>
             {s.eyebrow && (
-              <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
-                {s.eyebrow} — Collection Hiver
-              </motion.p>
+              <p className="eyebrow animate-[apparaitre_.6s_both]">{s.eyebrow} — Collection Hiver</p>
             )}
             <h1 className="mb-5 mt-4 text-[clamp(38px,4.6vw,66px)] font-extrabold uppercase leading-[0.98] tracking-tight">
               <Mots texte={s.title} />
@@ -121,11 +114,9 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
               )}
             </h1>
             {s.subtitle && (
-              <motion.p className="mb-8 max-w-[460px] text-base leading-relaxed text-[#CFCFD2] lg:text-lg" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-                {s.subtitle}
-              </motion.p>
+              <p className="mb-8 max-w-[460px] animate-[apparaitre_.6s_.45s_both] text-base leading-relaxed text-[#CFCFD2] lg:text-lg">{s.subtitle}</p>
             )}
-            <motion.div className="flex flex-wrap gap-3.5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
+            <div className="flex animate-[apparaitre_.6s_.55s_both] flex-wrap gap-3.5">
               <Magnetique>
                 <Link href={s.cta_href || "/boutique"} className="reflet inline-flex h-[52px] items-center gap-2.5 rounded-[12px] bg-or-grad px-7 font-semibold text-[#1A1407] shadow-[0_10px_30px_-10px_rgba(212,168,83,.6)]">
                   {s.cta_label || "Découvrir la collection"} <ArrowRight className="size-[18px]" />
@@ -136,7 +127,7 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
                   Voir les promos
                 </Link>
               </Magnetique>
-            </motion.div>
+            </div>
           </motion.div>
         </AnimatePresence>
 

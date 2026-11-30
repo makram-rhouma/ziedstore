@@ -10,7 +10,10 @@ import { nbArticles, usePanier } from "@/stores/panier";
 import { useHydrate } from "@/lib/use-hydrate";
 import { Zellige } from "@/components/decor/Zellige";
 import { NAV } from "./liens";
-import { PaletteRecherche } from "./PaletteRecherche";
+import dynamic from "next/dynamic";
+
+// Palette chargée seulement quand on l'ouvre (Ctrl+K reste écouté par le header)
+const PaletteRecherche = dynamic(() => import("./PaletteRecherche").then((m) => m.PaletteRecherche), { ssr: false });
 
 export function Header({ logo }: { logo: string }) {
   const chemin = usePathname();
@@ -19,6 +22,17 @@ export function Header({ logo }: { logo: string }) {
   const hydrate = useHydrate();
   const nb = usePanier(nbArticles);
   const ouvrirPanier = usePanier((s) => s.setOuvert);
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPalette(true);
+      }
+    };
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, []);
 
   useEffect(() => {
     if (!menu) return;
@@ -59,7 +73,7 @@ export function Header({ logo }: { logo: string }) {
           <kbd className="mr-2 rounded border border-ligne px-1.5 text-[11px]">Ctrl K</kbd>
           <span className="grid size-9 place-items-center rounded-full bg-or-grad text-[#1A1407]"><Search className="size-[18px]" /></span>
         </button>
-        <PaletteRecherche ouvert={palette} setOuvert={setPalette} />
+        {palette && <PaletteRecherche ouvert={palette} setOuvert={setPalette} />}
 
         <div className="flex gap-1 lg:ml-auto xl:ml-0">
           <button type="button" onClick={() => setPalette(true)} className="hidden size-11 place-items-center rounded-s text-[#D8D8DA] hover:bg-noir-3 lg:grid xl:hidden" aria-label="Rechercher un produit">

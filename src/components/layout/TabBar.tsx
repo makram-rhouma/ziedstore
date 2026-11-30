@@ -26,7 +26,7 @@ export function TabBar() {
       {ONGLETS.map(({ href, label, Icone }) => {
         const on = actif === href;
         return (
-          <Link key={href} href={href} aria-current={on ? "page" : undefined} className={`relative flex min-h-12 flex-col items-center justify-center gap-1 text-[11px] font-medium ${on ? "text-or-fonce" : ""}`}>
+          <Link key={href} href={href} aria-current={on ? "page" : undefined} className={`relative flex min-h-12 flex-col items-center justify-center gap-1 text-[11px] font-medium ${on ? "text-or-sombre" : ""}`}>
             {on && <motion.span layoutId="onglet-actif" className="absolute -top-1.5 h-[3px] w-8 rounded-full bg-or-grad" transition={{ type: "spring", stiffness: 500, damping: 35 }} />}
             <span className="relative" {...(href === "/panier" ? { "data-cible-panier": "" } : {})}>
               <Icone className="size-[22px]" strokeWidth={on ? 2.2 : 1.7} />

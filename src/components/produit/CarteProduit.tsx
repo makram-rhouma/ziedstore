@@ -149,7 +149,7 @@ export function CarteProduit({ p, priorite = false }: { p: ProduitCarte; priorit
         )}
       </motion.div>
 
-      <Link href={`/produit/${p.slug}`} className="text-[15px] font-semibold text-encre hover:text-or-fonce">{p.name}</Link>
+      <Link href={`/produit/${p.slug}`} className="text-[15px] font-semibold text-encre hover:text-or-sombre">{p.name}</Link>
       <p className="flex items-baseline gap-2.5 font-bold text-encre">
         {formatPrix(p.price)}
         {p.compare_at_price && <s className="text-[13px] font-medium text-gris">{formatPrix(p.compare_at_price)}</s>}

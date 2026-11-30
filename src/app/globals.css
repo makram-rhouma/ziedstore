@@ -16,7 +16,8 @@
   --carte: #e8e5df;
   --encre: #121212;
   --gris: #5e5e63;
-  --promo: #e0533a;
+  --promo: #b83d28; /* AA : blanc dessus 5,6:1, sur crème 5:1 (maquette #E0533A) */
+  --or-sombre: #7a5a1e; /* or lisible sur fond clair */
   --ok: #2f9e62;
 }
 
@@ -28,6 +29,7 @@
   --color-or: var(--or);
   --color-or-clair: var(--or-clair);
   --color-or-fonce: var(--or-fonce);
+  --color-or-sombre: var(--or-sombre);
   --color-texte: var(--texte);
   --color-muet: var(--muet);
   --color-creme: var(--creme);
@@ -187,3 +189,5 @@ body {
 /* Décor saisonnier */
 @keyframes balance { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 @keyframes lueur { from { opacity: 0.4; } to { opacity: 1; } }
+
+@keyframes mot-monte { from { transform: translateY(110%); } to { transform: none; } }

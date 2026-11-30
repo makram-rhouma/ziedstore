@@ -29,7 +29,7 @@ export default async function Compte() {
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-script text-4xl text-or-fonce">Marhba bik</p>
+            <p className="font-script text-4xl text-or-sombre">Marhba bik</p>
             <h1 className="text-3xl font-extrabold uppercase tracking-tight">{profil?.full_name || user.email}</h1>
           </div>
           <div className="flex gap-2">
@@ -46,7 +46,7 @@ export default async function Compte() {
                 <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                   <span className="font-titre tracking-widest">{c.order_number}</span>
                   <span className="text-sm text-gris">{new Date(c.created_at).toLocaleDateString("fr-TN")}</span>
-                  <span className="rounded-full bg-or/15 px-3 py-1 text-xs font-semibold text-or-fonce">{STATUTS[c.status] ?? c.status}</span>
+                  <span className="rounded-full bg-or/15 px-3 py-1 text-xs font-semibold text-or-sombre">{STATUTS[c.status] ?? c.status}</span>
                   <span className="font-semibold">{formatPrix(Number(c.total))}</span>
                 </li>
               ))}

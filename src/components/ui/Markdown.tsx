@@ -10,7 +10,7 @@ function sans<T extends object>(p: T): Omit<T, "node"> {
 
 /** Rendu Markdown des pages CMS (HTML brut ignoré par react-markdown : pas d'injection). */
 export function Markdown({ children, sombre = false }: { children: string; sombre?: boolean }) {
-  const lien = sombre ? "text-or-clair" : "text-or-fonce";
+  const lien = sombre ? "text-or-clair" : "text-or-sombre";
   return (
     <div className="flex flex-col gap-4 leading-relaxed">
       <ReactMarkdown

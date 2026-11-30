@@ -10,7 +10,7 @@ export function TitreSection({ titre, lien, libelle = "Tout voir", sombre = fals
         <span className="mt-3 block h-[3px] w-14 rounded bg-or-grad lg:mx-auto" />
       </h2>
       {lien && (
-        <Link href={lien} className={`flex min-h-11 items-center gap-1.5 text-sm font-semibold lg:absolute lg:bottom-2 lg:right-0 ${sombre ? "text-or-clair" : "text-encre hover:text-or-fonce"}`}>
+        <Link href={lien} className={`flex min-h-11 items-center gap-1.5 text-sm font-semibold lg:absolute lg:bottom-2 lg:right-0 ${sombre ? "text-or-clair" : "text-encre hover:text-or-sombre"}`}>
           {libelle} <ArrowRight className="size-4" />
         </Link>
       )}

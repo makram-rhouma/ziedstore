@@ -114,13 +114,13 @@ export default async function PageProduit({ params }: Props) {
           {avis.length ? (
             <>
               <p className="mt-2 flex items-center gap-2 text-gris">
-                <span className="flex text-or-fonce" aria-hidden="true">{Array.from({ length: 5 }, (_, k) => <Star key={k} className={`size-4 ${k < Math.round(moyenne) ? "fill-current" : "opacity-30"}`} />)}</span>
+                <span className="flex text-or-sombre" aria-hidden="true">{Array.from({ length: 5 }, (_, k) => <Star key={k} className={`size-4 ${k < Math.round(moyenne) ? "fill-current" : "opacity-30"}`} />)}</span>
                 {moyenne.toFixed(1)} sur 5 · {avis.length} avis
               </p>
               <ul className="mt-6 grid gap-4 md:grid-cols-2">
                 {avis.map((a) => (
                   <li key={a.id} className="rounded-m bg-white p-5">
-                    <p className="flex text-or-fonce" aria-label={`${a.rating} sur 5`}>{Array.from({ length: 5 }, (_, k) => <Star key={k} aria-hidden="true" className={`size-4 ${k < a.rating ? "fill-current" : "opacity-30"}`} />)}</p>
+                    <p className="flex text-or-sombre" role="img" aria-label={`${a.rating} sur 5`}>{Array.from({ length: 5 }, (_, k) => <Star key={k} aria-hidden="true" className={`size-4 ${k < a.rating ? "fill-current" : "opacity-30"}`} />)}</p>
                     {a.comment && <p className="mt-2">{a.comment}</p>}
                     <p className="mt-3 text-sm font-semibold">{a.author_name} <span className="font-normal text-gris">· {new Date(a.created_at).toLocaleDateString("fr-TN")}</span></p>
                   </li>

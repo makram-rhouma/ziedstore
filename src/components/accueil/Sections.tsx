@@ -76,7 +76,7 @@ export function AvisClients({ avis }: { avis: Avis[] }) {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {avis.map((a, k) => (
             <Reveal key={a.id} delai={k * 0.08} className="verre rounded-m p-6">
-              <div className="flex gap-0.5 text-or" aria-label={`${a.rating} sur 5`}>
+              <div className="flex gap-0.5 text-or" role="img" aria-label={`${a.rating} sur 5`}>
                 {Array.from({ length: 5 }, (_, s) => <Star key={s} className={`size-4 ${s < a.rating ? "fill-or" : "opacity-30"}`} aria-hidden="true" />)}
               </div>
               {a.comment && <p className="mt-3 leading-relaxed text-[#DADADC]">« {a.comment} »</p>}

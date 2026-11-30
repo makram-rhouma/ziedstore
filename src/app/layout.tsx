@@ -4,24 +4,27 @@ import "./globals.css";
 import { Providers } from "@/components/motion/Providers";
 
 const montserrat = localFont({
-  src: "../fonts/Montserrat-Variable.ttf",
+  src: "../fonts/Montserrat-Variable.woff2",
   weight: "100 900",
   variable: "--font-montserrat",
   display: "swap",
 });
 const cinzel = localFont({
-  src: "../fonts/Cinzel-Variable.ttf",
+  src: "../fonts/Cinzel-Variable.woff2",
   weight: "400 900",
   variable: "--font-cinzel",
   display: "swap",
+  preload: false,
 });
 const greatVibes = localFont({
-  src: "../fonts/GreatVibes-Regular.ttf",
+  src: "../fonts/GreatVibes-Regular.woff2",
   variable: "--font-great-vibes",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://zied-store.netlify.app"),
   title: { default: "Zied Store — Wear the best", template: "%s · Zied Store" },
   description: "Boutique de mode premium en Tunisie. Paiement à la livraison partout en Tunisie.",
 };

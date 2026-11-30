@@ -17,7 +17,7 @@ export function Adresses({ adresses }: { adresses: A[] }) {
     <div className="flex flex-col gap-3">
       {adresses.map((a) => (
         <div key={a.id} className="flex items-start gap-3 rounded-m border border-black/10 p-3 text-sm">
-          <MapPin className="mt-0.5 size-4 flex-none text-or-fonce" />
+          <MapPin className="mt-0.5 size-4 flex-none text-or-sombre" />
           <p className="flex-1"><b>{a.label || `${a.first_name} ${a.last_name}`}</b><br />{a.address}, {a.city} — {a.governorate}<br /><span className="text-gris">{formatTel(a.phone)}</span></p>
           <button type="button" aria-label="Supprimer l'adresse" onClick={() => demarrer(async () => { await supprimerAdresse(a.id); router.refresh(); })} className="grid size-10 place-items-center text-gris hover:text-promo"><Trash2 className="size-4" /></button>
         </div>

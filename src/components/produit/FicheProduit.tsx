@@ -49,7 +49,7 @@ export function FicheProduit({ p, seuilStock, guideTailles }: { p: Produit; seui
 
       <div className="flex flex-col gap-6">
         <div>
-          {p.category && <p className="eyebrow !text-or-fonce">{p.category.name}</p>}
+          {p.category && <p className="eyebrow !text-or-sombre">{p.category.name}</p>}
           <h1 className="mt-2 text-[clamp(28px,3.2vw,40px)] font-extrabold uppercase leading-tight tracking-tight">{p.name}</h1>
           <p className="mt-3 flex flex-wrap items-baseline gap-3 text-2xl font-bold">
             {formatPrix(p.price)}

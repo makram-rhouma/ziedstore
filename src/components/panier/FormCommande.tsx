@@ -128,7 +128,7 @@ export function FormCommande({ tarifs }: { tarifs: Tarifs }) {
         <section aria-labelledby="t-paiement" className="flex flex-col gap-3 rounded-l bg-white p-5 sm:p-7">
           <h2 id="t-paiement" className="text-lg font-bold">3. Paiement</h2>
           <div className="flex items-start gap-3 rounded-m border-2 border-or bg-or/5 p-4">
-            <HandCoins className="mt-0.5 size-6 flex-none text-or-fonce" aria-hidden="true" />
+            <HandCoins className="mt-0.5 size-6 flex-none text-or-sombre" aria-hidden="true" />
             <div>
               <p className="font-semibold">Paiement à la livraison</p>
               <p className="text-sm text-gris">Vous payez en espèces au livreur, à la réception du colis.</p>

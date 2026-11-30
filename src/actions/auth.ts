@@ -19,7 +19,13 @@ export async function seConnecter(_: EtatAuth, f: FormData): Promise<EtatAuth> {
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email: d.data.email, password: d.data.motDePasse });
   if (error) return { message: "E-mail ou mot de passe incorrect." };
-  redirect(suiteSure(f.get("suite")));
+  const suite = suiteSure(f.get("suite"));
+  // Sans destination précise, un admin arrive directement dans le back-office
+  if (suite === "/compte") {
+    const { data: admin } = await supabase.rpc("is_admin");
+    if (admin) redirect("/admin");
+  }
+  redirect(suite);
 }
 
 export async function sInscrire(_: EtatAuth, f: FormData): Promise<EtatAuth> {

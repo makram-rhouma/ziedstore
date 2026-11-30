@@ -5,6 +5,7 @@ import { Heart, LogOut, Package } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { seDeconnecter } from "@/actions/auth";
 import { formatPrix } from "@/lib/format";
+import { Adresses } from "@/components/compte/Adresses";
 
 export const metadata: Metadata = { title: "Mon compte", robots: { index: false } };
 
@@ -17,9 +18,10 @@ export default async function Compte() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion?suite=/compte");
-  const [{ data: profil }, { data: commandes }] = await Promise.all([
+  const [{ data: profil }, { data: commandes }, { data: adresses }] = await Promise.all([
     supabase.from("profiles").select("full_name, role").eq("id", user.id).single(),
     supabase.from("orders").select("id, order_number, status, total, created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
+    supabase.from("addresses").select("id, label, first_name, last_name, phone, address, city, governorate").order("created_at", { ascending: false }),
   ]);
 
   return (
@@ -52,6 +54,10 @@ export default async function Compte() {
           ) : (
             <p className="text-gris">Aucune commande pour l&apos;instant. <Link href="/boutique" className="font-semibold text-encre underline underline-offset-4">Découvrir la boutique</Link></p>
           )}
+        </section>
+        <section className="rounded-l bg-white p-6">
+          <h2 className="mb-4 text-lg font-bold">Mes adresses</h2>
+          <Adresses adresses={adresses ?? []} />
         </section>
       </div>
     </div>

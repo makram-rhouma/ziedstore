@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HandCoins, Loader2, Lock, PhoneCall } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { passerCommande } from "@/actions/commande";
+import { mesAdresses } from "@/actions/adresses";
 import { schemaCommande, type DonneesCommande } from "@/lib/schema-commande";
 import { GOUVERNORATS, formatPrix } from "@/lib/format";
 import { usePanier } from "@/stores/panier";
@@ -32,7 +33,9 @@ export function FormCommande({ tarifs }: { tarifs: Tarifs }) {
   const vider = usePanier((s) => s.vider);
   const piege = useRef<HTMLInputElement>(null);
   const [envoi, setEnvoi] = useState(false);
-  const { register, handleSubmit, formState: { errors } } = useForm<DonneesCommande>({
+  const [adresses, setAdresses] = useState<Awaited<ReturnType<typeof mesAdresses>>>([]);
+  useEffect(() => { mesAdresses().then(setAdresses).catch(() => {}); }, []);
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm<DonneesCommande>({
     resolver: zodResolver(schemaCommande),
     defaultValues: { prenom: "", nom: "", telephone: "", telephone2: "", email: "", adresse: "", gouvernorat: "" as DonneesCommande["gouvernorat"], ville: "", note: "" },
     mode: "onTouched",
@@ -66,6 +69,20 @@ export function FormCommande({ tarifs }: { tarifs: Tarifs }) {
       <div className="flex flex-col gap-8">
         <section aria-labelledby="t-coord" className="flex flex-col gap-4 rounded-l bg-white p-5 sm:p-7">
           <h2 id="t-coord" className="text-lg font-bold">1. Vos coordonnées</h2>
+          {adresses.length > 0 && (
+            <label className="flex flex-col gap-1.5 text-sm font-semibold">Utiliser une adresse enregistrée
+              <select className={champ} defaultValue="" onChange={(e) => {
+                const a = adresses.find((x) => x.id === e.target.value);
+                if (!a) return;
+                const v = { shouldValidate: true };
+                setValue("prenom", a.first_name, v); setValue("nom", a.last_name, v); setValue("telephone", a.phone, v);
+                setValue("adresse", a.address, v); setValue("ville", a.city ?? "", v); setValue("gouvernorat", a.governorate as DonneesCommande["gouvernorat"], v);
+              }}>
+                <option value="">Choisir…</option>
+                {adresses.map((a) => <option key={a.id} value={a.id}>{a.label || `${a.first_name} ${a.last_name}`} — {a.city}</option>)}
+              </select>
+            </label>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <Champ id="prenom" label="Prénom" erreur={errors.prenom?.message}><input id="prenom" autoComplete="given-name" className={champ} {...register("prenom")} {...a11y("prenom")} /></Champ>
             <Champ id="nom" label="Nom" erreur={errors.nom?.message}><input id="nom" autoComplete="family-name" className={champ} {...register("nom")} {...a11y("nom")} /></Champ>

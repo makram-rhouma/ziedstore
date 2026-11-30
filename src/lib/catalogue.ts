@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { supabasePublic as supabase } from "@/lib/supabase/public";
+import { comparerTailles } from "@/lib/format";
 
 /** Champs nécessaires à une carte produit. */
 const SELECT_CARTE = `id, name, slug, price, compare_at_price, gender, is_featured, created_at,
@@ -120,11 +121,7 @@ export const getFacettes = cache(async () => {
     supabase.from("product_variants").select("size, color_name, color_hex").limit(2000),
     supabase.from("products").select("price").eq("is_published", true).order("price", { ascending: false }).limit(1),
   ]);
-  const ordre = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
-  const tailles = [...new Set((v ?? []).map((x) => x.size))].sort((a, b) => {
-    const ia = ordre.indexOf(a), ib = ordre.indexOf(b);
-    return ia >= 0 && ib >= 0 ? ia - ib : a.localeCompare(b, "fr", { numeric: true });
-  });
+  const tailles = [...new Set((v ?? []).map((x) => x.size))].sort(comparerTailles);
   const couleurs = [...new Map((v ?? []).map((x) => [x.color_name, x.color_hex]))];
   return { tailles, couleurs, prixMax: Math.ceil(Number(p?.[0]?.price ?? 500) / 10) * 10 };
 });

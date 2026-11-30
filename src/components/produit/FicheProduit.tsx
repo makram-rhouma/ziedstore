@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Heart, Minus, Plus, Ruler, ShoppingBag } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type { Produit } from "@/lib/catalogue";
-import { formatPrix } from "@/lib/format";
+import { comparerTailles, formatPrix } from "@/lib/format";
 import { usePanier } from "@/stores/panier";
 import { useFavoris } from "@/stores/favoris";
 import { useHydrate } from "@/lib/use-hydrate";
@@ -30,7 +30,7 @@ export function FicheProduit({ p, seuilStock, guideTailles }: { p: Produit; seui
     const communes = p.images.filter((im) => !im.color_name).map((im) => im.url);
     return parCouleur.length ? [...parCouleur, ...communes] : p.images.map((im) => im.url);
   }, [p.images, couleur]);
-  const tailles = p.variants.filter((v) => v.color_name === couleur);
+  const tailles = p.variants.filter((v) => v.color_name === couleur).sort((a, b) => comparerTailles(a.size, b.size));
   const variante = tailles.find((v) => v.id === tailleId);
   const max = Math.min(variante?.stock ?? 20, 20);
   const remise = p.compare_at_price ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;

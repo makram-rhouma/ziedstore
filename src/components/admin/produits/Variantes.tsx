@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { enregistrerVariantes } from "@/actions/admin-produits";
+import { comparerTailles } from "@/lib/format";
 
 type V = { id?: string; color_name: string; color_hex: string; size: string; stock: number; sku: string | null };
 const TAILLES_VETEMENTS = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -13,7 +14,7 @@ const POINTURES = ["38", "39", "40", "41", "42", "43", "44", "45"];
 export function Variantes({ id, initiales }: { id: string; initiales: V[] }) {
   const router = useRouter();
   const [couleurs, setCouleurs] = useState(() => [...new Map(initiales.map((v) => [v.color_name, v.color_hex]))]);
-  const [tailles, setTailles] = useState(() => [...new Set(initiales.map((v) => v.size))]);
+  const [tailles, setTailles] = useState(() => [...new Set(initiales.map((v) => v.size))].sort(comparerTailles));
   const [stock, setStock] = useState(() => Object.fromEntries(initiales.map((v) => [`${v.color_name}|${v.size}`, String(v.stock)])));
   const [nouvelleCouleur, setNouvelleCouleur] = useState({ nom: "", hex: "#161618" });
   const [nouvelleTaille, setNouvelleTaille] = useState("");

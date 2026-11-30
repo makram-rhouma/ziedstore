@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 import { Heart, ShoppingBag, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type { ProduitCarte } from "@/lib/catalogue";
-import { formatPrix } from "@/lib/format";
+import { comparerTailles, formatPrix } from "@/lib/format";
 import { usePanier } from "@/stores/panier";
 import { useFavoris } from "@/stores/favoris";
 import { useHydrate } from "@/lib/use-hydrate";
@@ -69,7 +69,7 @@ export function CarteProduit({ p, priorite = false }: { p: ProduitCarte; priorit
   const images = p.images.filter((im) => !im.color_name || im.color_name === couleur);
   const img1 = images[0]?.url ?? p.images[0]?.url ?? IMAGE_SECOURS;
   const img2 = images[1]?.url;
-  const tailles = p.variants.filter((v) => v.color_name === couleur);
+  const tailles = p.variants.filter((v) => v.color_name === couleur).sort((a, b) => comparerTailles(a.size, b.size));
   const epuise = p.variants.every((v) => v.stock <= 0);
   const remise = p.compare_at_price ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
   const nouveau = Date.now() - new Date(p.created_at).getTime() < NOUVEAU_JOURS * 864e5;

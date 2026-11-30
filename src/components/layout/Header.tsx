@@ -35,7 +35,7 @@ export function Header({ logo }: { logo: string }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ligne bg-noir/75 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-2 px-4 lg:h-[84px] lg:justify-start lg:gap-9 lg:px-7">
+      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-2 px-4 lg:h-[84px] lg:justify-start lg:gap-6 lg:px-7 xl:gap-9">
         <button onClick={() => setMenu(true)} className="grid size-11 place-items-center rounded-s hover:bg-noir-3 lg:hidden" aria-label="Ouvrir le menu">
           <Menu className="size-6" />
         </button>
@@ -44,7 +44,7 @@ export function Header({ logo }: { logo: string }) {
           <Image src={logo} alt="Zied Store" width={590} height={536} priority className="h-[50px] w-auto lg:h-[64px]" />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden gap-7 whitespace-nowrap text-[15px] font-medium text-[#D8D8DA] lg:flex">
+        <nav aria-label="Navigation principale" className="hidden gap-5 whitespace-nowrap text-[14px] font-medium text-[#D8D8DA] lg:flex xl:gap-7 xl:text-[15px]">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} className={`relative py-2 transition-colors hover:text-white ${actif(l.href) ? "text-or-clair" : ""}`}>
               {l.label}
@@ -54,14 +54,18 @@ export function Header({ logo }: { logo: string }) {
         </nav>
 
         <button type="button" onClick={() => setPalette(true)} aria-label="Rechercher un produit (Ctrl+K)"
-          className="ml-auto hidden h-11 max-w-[320px] flex-1 items-center rounded-full border border-ligne bg-noir-3 pl-[18px] pr-1 text-left text-sm text-muet transition-colors hover:border-or/50 lg:flex">
+          className="ml-auto hidden h-11 max-w-[320px] flex-1 items-center rounded-full border border-ligne bg-noir-3 pl-[18px] pr-1 text-left text-sm text-muet transition-colors hover:border-or/50 xl:flex">
           <span className="flex-1">Rechercher un produit…</span>
           <kbd className="mr-2 rounded border border-ligne px-1.5 text-[11px]">Ctrl K</kbd>
           <span className="grid size-9 place-items-center rounded-full bg-or-grad text-[#1A1407]"><Search className="size-[18px]" /></span>
         </button>
         <PaletteRecherche ouvert={palette} setOuvert={setPalette} />
 
-        <div className="flex gap-1">
+        <div className="flex gap-1 lg:ml-auto xl:ml-0">
+          <button type="button" onClick={() => setPalette(true)} className="hidden size-11 place-items-center rounded-s text-[#D8D8DA] hover:bg-noir-3 lg:grid xl:hidden" aria-label="Rechercher un produit">
+            <Search className="size-[22px]" />
+          </button>
+
           <Link href="/compte" className="hidden size-11 place-items-center rounded-s text-[#D8D8DA] hover:bg-noir-3 lg:grid" aria-label="Mon compte">
             <User className="size-[22px]" />
           </Link>

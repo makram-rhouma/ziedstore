@@ -56,6 +56,7 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
   const s = slides[i];
   const image = s.image_url || "/produits/hoodie-noir.svg";
   const estSvg = image.endsWith(".svg");
+  const mobile = s.image_mobile_url || image;
 
   return (
     <section
@@ -71,6 +72,15 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
       onMouseEnter={() => setPause(true)}
       onMouseLeave={() => setPause(false)}
     >
+      {!estSvg && (
+        <AnimatePresence initial={false}>
+          <motion.div key={image} className="absolute inset-0" style={{ x: xImg, y: yScroll }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9 }}>
+            <Image src={image} alt="" fill priority sizes="100vw" className="hidden scale-105 object-cover lg:block" />
+            <Image src={mobile} alt="" fill priority sizes="100vw" className="scale-105 object-cover lg:hidden" />
+          </motion.div>
+        </AnimatePresence>
+      )}
+      {!estSvg && <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-noir via-noir/60 to-noir/10 lg:bg-gradient-to-r lg:from-noir lg:via-noir/70 lg:to-transparent" />}
       <Zellige opacite={0.06} />
       <DecorSaisonnier theme={theme} />
       {/* Rayons dorés fixes + faisceau qui balaie la scène */}
@@ -130,9 +140,9 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
           </motion.div>
         </AnimatePresence>
 
-        <motion.div style={{ y: yScroll }} className="relative order-1 flex h-[300px] items-end justify-center pb-5 lg:order-2 lg:h-[520px] lg:pb-14">
-          <div className="absolute bottom-[34px] h-[60px] w-[70%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(242,217,143,.45),transparent)]" />
-          <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div style={{ y: yScroll }} className={`relative order-1 flex items-end justify-center lg:order-2 lg:h-[520px] lg:pb-14 ${estSvg ? "h-[300px] pb-5" : "h-[38vh]"}`}>
+          {estSvg && <div className="absolute bottom-[34px] h-[60px] w-[70%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(242,217,143,.45),transparent)]" />}
+          {estSvg && <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={image}
               style={{ x: xImg, y: yImg }}
@@ -142,10 +152,10 @@ export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: str
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="relative h-full w-[min(380px,80%)]"
             >
-              <Image src={image} alt="" fill priority sizes="(min-width:1024px) 380px, 70vw" unoptimized={estSvg}
-                className={estSvg ? "object-contain object-bottom drop-shadow-[0_40px_40px_rgba(0,0,0,.6)]" : "rounded-l object-cover"} />
+              <Image src={image} alt="" fill priority sizes="(min-width:1024px) 380px, 70vw" unoptimized
+                className="object-contain object-bottom drop-shadow-[0_40px_40px_rgba(0,0,0,.6)]" />
             </motion.div>
-          </AnimatePresence>
+          </AnimatePresence>}
           <motion.p
             className="absolute right-0 top-4 -rotate-[10deg] font-script text-[38px] text-white lg:top-20 lg:text-[56px]"
             initial={{ opacity: 0, x: 20 }}

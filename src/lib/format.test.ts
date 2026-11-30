@@ -20,3 +20,9 @@ test("téléphone tunisien", () => {
 });
 
 test("24 gouvernorats", () => assert.equal(new Set(GOUVERNORATS).size, 24));
+
+test("ordre des tailles", async () => {
+  const { comparerTailles } = await import("./format.ts");
+  assert.deepEqual(["XL", "S", "L", "M", "XS"].sort(comparerTailles), ["XS", "S", "M", "L", "XL"]);
+  assert.deepEqual(["42", "39", "40"].sort(comparerTailles), ["39", "40", "42"]);
+});

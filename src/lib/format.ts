@@ -27,3 +27,12 @@ export const GOUVERNORATS = [
   "Kasserine", "Kébili", "Le Kef", "Mahdia", "La Manouba", "Médenine", "Monastir", "Nabeul",
   "Sfax", "Sidi Bouzid", "Siliana", "Sousse", "Tataouine", "Tozeur", "Tunis", "Zaghouan",
 ] as const;
+
+const ORDRE_TAILLES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
+/** Compare deux tailles : XS < S < M < L < XL…, pointures dans l'ordre numérique, « Unique » à la fin. */
+export function comparerTailles(a: string, b: string): number {
+  const ia = ORDRE_TAILLES.indexOf(a.toUpperCase()), ib = ORDRE_TAILLES.indexOf(b.toUpperCase());
+  if (ia >= 0 && ib >= 0) return ia - ib;
+  if (ia >= 0 !== ib >= 0) return ia >= 0 ? -1 : 1;
+  return a.localeCompare(b, "fr", { numeric: true });
+}

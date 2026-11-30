@@ -9,6 +9,7 @@ import { FicheProduit } from "@/components/produit/FicheProduit";
 import { GrilleProduits } from "@/components/accueil/GrilleProduits";
 import { TitreSection } from "@/components/accueil/TitreSection";
 import { Markdown } from "@/components/ui/Markdown";
+import { FormAvis } from "@/components/produit/FormAvis";
 
 export const revalidate = 60;
 // Pages générées à la première visite puis mises en cache (ISR)
@@ -127,8 +128,9 @@ export default async function PageProduit({ params }: Props) {
               </ul>
             </>
           ) : (
-            <p className="mt-2 text-gris">Pas encore d&apos;avis. Vous avez acheté cet article ? <Link href="/compte" className="font-semibold text-encre underline underline-offset-4">Connectez-vous</Link> pour donner le vôtre.</p>
+            <p className="mt-2 text-gris">Pas encore d&apos;avis sur cet article.</p>
           )}
+          <FormAvis productId={p.id} slug={p.slug} />
         </div>
       </section>
 

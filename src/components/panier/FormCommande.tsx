@@ -12,6 +12,7 @@ import { mesAdresses } from "@/actions/adresses";
 import { schemaCommande, type DonneesCommande } from "@/lib/schema-commande";
 import { GOUVERNORATS, formatPrix } from "@/lib/format";
 import { usePanier } from "@/stores/panier";
+import { sauverRecu } from "@/lib/recus";
 import { usePanierDetaille, type Tarifs } from "./usePanierDetaille";
 import { CodePromo, LignesTotaux, ProgressionLivraison } from "./ContenuPanier";
 
@@ -60,6 +61,15 @@ export function FormCommande({ tarifs }: { tarifs: Tarifs }) {
       toast.error(r.message);
       return;
     }
+    // Reçu gardé sur l'appareil : consultable et imprimable, et la commande se suit en un clic depuis /suivi
+    const vendues = d.lignes.filter((l) => !l.indisponible);
+    const sousTotal = vendues.reduce((n, l) => n + l.prix * l.quantite, 0);
+    sauverRecu({
+      numero: r.numero, date: new Date().toISOString(), total: r.total, sousTotal,
+      remise: d.remise, livraison: Math.max(0, Math.round((r.total - sousTotal + d.remise) * 1000) / 1000), promo: d.remise > 0 ? d.promo : null,
+      client: { nom: `${donnees.prenom} ${donnees.nom}`.trim(), telephone: donnees.telephone, adresse: donnees.adresse, ville: donnees.ville, gouvernorat: donnees.gouvernorat },
+      lignes: vendues.map((l) => ({ nom: l.nom, couleur: l.couleur, taille: l.taille, quantite: l.quantite, prix: l.prix })),
+    });
     vider();
     router.push(`/commande/merci?n=${encodeURIComponent(r.numero)}&t=${r.total}`);
   });

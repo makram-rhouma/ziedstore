@@ -191,3 +191,11 @@ body {
 @keyframes lueur { from { opacity: 0.4; } to { opacity: 1; } }
 
 @keyframes mot-monte { from { transform: translateY(110%); } to { transform: none; } }
+
+/* Impression / « Enregistrer en PDF » du reçu : seul le reçu est imprimé */
+@media print {
+  body * { visibility: hidden !important; }
+  #recu, #recu * { visibility: visible !important; }
+  #recu { position: absolute; left: 0; top: 0; width: 100%; max-width: none; box-shadow: none; }
+  html, body { background: #fff !important; }
+}

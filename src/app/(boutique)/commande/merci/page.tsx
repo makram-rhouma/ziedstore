@@ -4,6 +4,7 @@ import { PhoneCall, PackageCheck } from "lucide-react";
 import { formatPrix } from "@/lib/format";
 import { Zellige } from "@/components/decor/Zellige";
 import { Reveal } from "@/components/motion/Reveal";
+import { RecuCommande } from "@/components/panier/RecuCommande";
 
 export const metadata: Metadata = { title: "Merci pour votre commande", robots: { index: false } };
 
@@ -23,9 +24,10 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
         <p className="flex items-center gap-2 text-lg"><PhoneCall className="size-5 text-or" aria-hidden="true" /> Notre équipe vous appelle très bientôt pour confirmer votre commande.</p>
         <p className="font-script text-4xl text-or-clair">Bsahtek !</p>
         <p className="text-sm text-muet">Gardez votre téléphone à portée de main. Votre numéro de commande et votre téléphone suffisent pour la suivre.</p>
-        <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <Link href="/suivi" className="inline-flex h-12 items-center rounded-[12px] bg-or-grad px-6 font-semibold text-[#1A1407]">Suivre ma commande</Link>
-          <Link href="/boutique" className="inline-flex h-12 items-center rounded-[12px] border border-or px-6 font-semibold text-or-clair">Continuer mes achats</Link>
+        {numero && <RecuCommande numero={numero} />}
+        <div className="mt-2 flex flex-wrap justify-center gap-3 print:hidden">
+          {!numero && <Link href="/suivi" className="inline-flex h-12 items-center rounded-[12px] bg-or-grad px-6 font-semibold text-[#1A1407]">Suivre ma commande</Link>}
+          <Link href="/boutique" className="inline-flex h-12 items-center rounded-[12px] px-6 font-semibold text-or-clair underline-offset-4 hover:underline">Continuer mes achats</Link>
         </div>
       </Reveal>
     </section>

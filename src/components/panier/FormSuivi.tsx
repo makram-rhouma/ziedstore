@@ -1,6 +1,8 @@
 "use client";
-import { Check } from "lucide-react";
-import { useState, useTransition } from "react";
+import Link from "next/link";
+import { Check, Receipt } from "lucide-react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { lireRecus, type Recu } from "@/lib/recus";
 import { suivreCommande } from "@/actions/commande";
 import { formatPrix } from "@/lib/format";
 
@@ -25,11 +27,47 @@ const LIBELLES: Record<string, string> = {
 export function FormSuivi({ numero = "" }: { numero?: string }) {
   const [res, setRes] = useState<Awaited<ReturnType<typeof suivreCommande>> | undefined>();
   const [enCours, demarrer] = useTransition();
+  const [recus, setRecus] = useState<Recu[]>([]);
+  const form = useRef<HTMLFormElement>(null);
+
+  const suivre = (num: string, tel: string) => {
+    if (form.current) {
+      (form.current.elements.namedItem("numero") as HTMLInputElement).value = num;
+      (form.current.elements.namedItem("tel") as HTMLInputElement).value = tel;
+    }
+    demarrer(async () => setRes(await suivreCommande(num, tel)));
+  };
+
+  // Commandes passées depuis cet appareil ; si le lien vient du reçu (?n=), on lance le suivi tout de suite
+  useEffect(() => {
+    const l = lireRecus();
+    setRecus(l);
+    const r = numero && l.find((x) => x.numero === numero);
+    if (r) suivre(r.numero, r.client.telephone);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule fois au chargement
+  }, []);
 
   const rang = (s: string) => (s === "injoignable" ? 0 : ETAPES.findIndex(([k]) => k === s));
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-8">
+      {recus.length > 0 && (
+        <section className="rounded-l bg-white p-6" aria-labelledby="mes-commandes">
+          <h2 id="mes-commandes" className="mb-3 flex items-center gap-2 font-semibold"><Receipt className="size-5 text-or-sombre" /> Mes commandes sur cet appareil</h2>
+          <ul className="divide-y divide-black/10">
+            {recus.map((r) => (
+              <li key={r.numero} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                <span><b className="font-titre tracking-widest">{r.numero}</b><span className="block text-gris">{new Date(r.date).toLocaleDateString("fr-TN")} · {formatPrix(r.total)}</span></span>
+                <span className="flex gap-2">
+                  <Link href={`/commande/merci?n=${encodeURIComponent(r.numero)}&t=${r.total}`} className="flex h-10 items-center rounded-[10px] border border-black/15 px-3 font-semibold">Reçu</Link>
+                  <button type="button" onClick={() => suivre(r.numero, r.client.telephone)} className="h-10 rounded-[10px] bg-encre px-3 font-semibold text-white">Suivre</button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <form
+        ref={form}
         action={(fd) => demarrer(async () => setRes(await suivreCommande(String(fd.get("numero")), String(fd.get("tel")))))}
         className="grid gap-4 rounded-l bg-white p-6 sm:grid-cols-2"
       >

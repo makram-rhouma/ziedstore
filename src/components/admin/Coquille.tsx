@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { FileText, Home, LayoutDashboard, Menu, Moon, Package, PhoneCall, Search, Settings, ShoppingBag, Sun, Tags, Users, X, Image as ImageIcon } from "lucide-react";
+import { FileText, Home, LayoutDashboard, LogOut, Menu, Moon, Package, PhoneCall, Search, Settings, ShoppingBag, Sun, Tags, Users, X, Image as ImageIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PaletteAdmin } from "./PaletteAdmin";
+import { seDeconnecter } from "@/actions/auth";
 import { Zellige } from "@/components/decor/Zellige";
 
 const NAV = [
@@ -52,7 +53,7 @@ export function Coquille({ children, aAppeler, nom }: { children: React.ReactNod
     <div className={`relative min-h-dvh bg-noir text-texte ${clair ? "admin-clair" : ""}`}>
       <PaletteAdmin ouvert={palette} setOuvert={setPalette} />
       <Zellige opacite={0.035} className="fixed" />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-ligne bg-black/80 p-4 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto border-r border-ligne bg-black/80 p-4 backdrop-blur-xl lg:flex" data-lenis-prevent>
         <Link href="/admin" className="mb-2 flex justify-center"><Image src="/logo/zied-store-logo-compact-clair.svg" alt="Zied Store" width={590} height={536} className="h-16 w-auto" /></Link>
         <p className="mb-5 text-center font-script text-2xl text-or-clair">Ahla w sahla</p>
         <nav className="flex flex-col gap-1" aria-label="Administration">{liens()}</nav>
@@ -60,6 +61,7 @@ export function Coquille({ children, aAppeler, nom }: { children: React.ReactNod
           {outils}
           <p className="truncate px-3 text-muet">{nom}</p>
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE] hover:bg-white/5"><Home className="size-[18px]" /> Voir la boutique</Link>
+          <form action={seDeconnecter}><button className="flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 text-[#ff8a73] hover:bg-white/5"><LogOut className="size-[18px]" /> Déconnexion</button></form>
         </div>
       </aside>
 
@@ -73,11 +75,11 @@ export function Coquille({ children, aAppeler, nom }: { children: React.ReactNod
         {menu && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <motion.div className="absolute inset-0 bg-black/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenu(false)} />
-            <motion.nav aria-label="Administration" className="absolute inset-y-0 left-0 flex w-72 flex-col gap-1 border-r border-ligne bg-noir-2 p-4"
+            <motion.nav aria-label="Administration" className="absolute inset-y-0 left-0 flex w-72 flex-col gap-1 overflow-y-auto border-r border-ligne bg-noir-2 p-4"
               initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", stiffness: 380, damping: 38 }}>
               <button type="button" onClick={() => setMenu(false)} className="mb-2 grid size-11 place-items-center self-end" aria-label="Fermer"><X /></button>
               {liens(() => setMenu(false))}
-              <div className="mt-auto flex flex-col gap-1 border-t border-ligne pt-3 text-sm">{outils}<Link href="/" className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE]"><Home className="size-[18px]" /> Voir la boutique</Link></div>
+              <div className="mt-auto flex flex-col gap-1 border-t border-ligne pt-3 text-sm">{outils}<Link href="/" className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE]"><Home className="size-[18px]" /> Voir la boutique</Link><form action={seDeconnecter}><button className="flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 text-[#ff8a73] hover:bg-white/5"><LogOut className="size-[18px]" /> Déconnexion</button></form></div>
             </motion.nav>
           </div>
         )}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon panier — Zied Store</title>
+<link rel="icon" href="assets/zied-store-icone.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+.page-panier{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start;padding:40px 0 80px}
+.titre{font-size:32px;margin:0 0 6px}
+.etapes{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--gris);margin-bottom:24px}
+.etapes b{color:var(--encre)}.etapes i{width:30px;height:1px;background:#CFCAC1}
+.ligne{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid #E2DED6;border-radius:var(--r-m);padding:14px;margin-bottom:12px}
+.ligne .vis{background:var(--carte);border-radius:12px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.ligne .vis img{width:80%}
+.ligne h3{margin:0 0 6px;font-size:16px}
+.ligne .opt{font-size:13px;color:var(--gris)}
+.ligne .droite{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.qte-s{display:flex;align-items:center;border:1px solid #D6D2CA;border-radius:10px;height:40px}
+.qte-s button{width:36px;height:38px;border:0;background:none;cursor:pointer;font-size:16px}
+.recap{background:var(--noir);color:#fff;border-radius:var(--r-l);padding:26px;display:flex;flex-direction:column;gap:16px;position:sticky;top:110px}
+.recap h2{margin:0;font-size:20px}
+.recap .l{display:flex;justify-content:space-between;font-size:14px;color:#CFCFD2}
+.recap .total{border-top:1px solid var(--ligne);padding-top:16px;display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.code{display:flex;gap:8px}
+.code input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--ligne);background:var(--noir-3);padding:0 14px;color:#fff}
+.paiement{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--ligne);font-size:14px;cursor:pointer}
+.paiement.on{border-color:var(--or);background:rgba(212,168,83,.08)}
+.paiement input{accent-color:var(--or);width:18px;height:18px}
+.barre-livraison{background:#fff;border:1px solid #E2DED6;border-radius:var(--r-m);padding:16px;margin-bottom:16px;font-size:14px}
+.barre-livraison .jauge{height:6px;border-radius:3px;background:#ECE8E1;margin-top:10px;overflow:hidden}
+.barre-livraison .jauge i{display:block;height:100%;width:100%;background:var(--or-grad)}
+@media (max-width:860px){
+  .page-panier{grid-template-columns:minmax(0,1fr);padding:24px 0 40px}
+  .titre{font-size:26px}
+  .ligne{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  .ligne .droite{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}
+  .recap{position:static}
+}
+</style>
+</head>
+<body>
+<!-- Icônes (sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 40 40" fill="none" stroke="#D4A853" stroke-width="2"><path d="M4 11h20v15H4zM24 16h7l5 5v5H24"/><circle cx="11" cy="29" r="3"/><circle cx="30" cy="29" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 40 40" fill="none" stroke="#D4A853" stroke-width="2"><path d="M20 5 33 10v9c0 8-6 13.5-13 16-7-2.5-13-8-13-16v-9z"/><path d="m14 20 4 4 8-8"/></symbol>
+  <symbol id="i-support" viewBox="0 0 40 40" fill="none" stroke="#D4A853" stroke-width="2"><path d="M8 22v-3a12 12 0 0 1 24 0v3"/><rect x="5" y="21" width="6" height="9" rx="2"/><rect x="29" y="21" width="6" height="9" rx="2"/><path d="M32 30c0 3-3 5-8 5"/></symbol>
+  <symbol id="i-return" viewBox="0 0 40 40" fill="none" stroke="#D4A853" stroke-width="2"><path d="M6 14h28v20H6zM6 14l4-7h20l4 7M15 22h12M15 22l4-4M15 22l4 4"/></symbol>
+</svg>
+<div class="annonce"><div class="wrap">
+  <span><b>Livraison gratuite</b> à partir de 99 TND<span class="hide-m"> · partout en Tunisie</span></span>
+  <span class="hide-m">Paiement à la livraison disponible</span>
+</div></div>
+
+<header class="header"><div class="wrap">
+  <button class="action burger" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+  <a href="index.html" class="logo" aria-label="Zied Store — accueil"><img src="assets/zied-store-logo-compact-clair.svg" alt="Zied Store"></a>
+  <nav class="nav">
+    <a href="index.html">Accueil</a><a href="#boutique">Boutique</a><a href="#nouveautes">Nouveautés</a><a href="#promo">Promotions</a><a href="#">À propos</a><a href="#">Contact</a>
+  </nav>
+  <form class="recherche" role="search"><label class="sr" for="q">Rechercher</label><input id="q" placeholder="Rechercher un produit…"><button aria-label="Lancer la recherche"><svg class="ico" style="width:18px;height:18px;color:#1A1407"><use href="#i-search"/></svg></button></form>
+  <div class="actions">
+    <a href="#" class="action compte"><svg class="ico"><use href="#i-user"/></svg><span class="lbl">Mon compte</span></a>
+    <a href="#" class="action"><svg class="ico"><use href="#i-heart"/></svg><span class="lbl">Favoris (0)</span></a>
+    <a href="panier.html" class="action" aria-label="Panier, 2 articles"><svg class="ico"><use href="#i-cart"/></svg><span class="badge">2</span><span class="lbl">Panier</span></a>
+  </div>
+</div></header>
+<main class="clair"><div class="wrap">
+  <div class="page-panier">
+    <div>
+      <h1 class="titre">Mon panier <span style="color:var(--gris);font-weight:500">(2)</span></h1>
+      <div class="etapes"><b>1. Panier</b><i></i><span>2. Livraison</span><i></i><span>3. Confirmation</span></div>
+      <div class="barre-livraison"><b>Bravo !</b> Vous bénéficiez de la livraison gratuite.<div class="jauge"><i></i></div></div>
+      <article class="ligne">
+        <div class="vis"><img src="assets/produits/hoodie-noir.svg" alt=""></div>
+        <div><h3>Hoodie Signature Zied</h3><div class="opt">Noir · Taille L</div></div>
+        <div class="droite"><b>89 TND</b><div class="qte-s"><button aria-label="Diminuer">−</button><span style="width:22px;text-align:center;font-weight:700">1</span><button aria-label="Augmenter">+</button></div></div>
+      </article>
+      <article class="ligne">
+        <div class="vis"><img src="assets/produits/sneaker-blanc.svg" alt=""></div>
+        <div><h3>Sneakers Urban White</h3><div class="opt">Blanc · Pointure 43</div></div>
+        <div class="droite"><b>189 TND</b><div class="qte-s"><button aria-label="Diminuer">−</button><span style="width:22px;text-align:center;font-weight:700">1</span><button aria-label="Augmenter">+</button></div></div>
+      </article>
+      <a href="index.html" style="display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin-top:8px">← Continuer mes achats</a>
+    </div>
+    <aside class="recap">
+      <h2>Récapitulatif</h2>
+      <div class="l"><span>Sous-total</span><span>278 TND</span></div>
+      <div class="l"><span>Livraison</span><span style="color:var(--or-clair)">Gratuite</span></div>
+      <form class="code"><label class="sr" for="code">Code promo</label><input id="code" placeholder="Code promo"><button type="button" class="btn btn-ligne" style="height:48px;padding:0 16px">Appliquer</button></form>
+      <div class="total"><span>Total</span><span class="or">278 TND</span></div>
+      <label class="paiement on"><input type="radio" name="p" checked>Paiement à la livraison</label>
+      <label class="paiement"><input type="radio" name="p">Carte bancaire</label>
+      <a href="#" class="btn btn-or" style="width:100%">Passer la commande <svg class="ico" style="width:18px"><use href="#i-arrow"/></svg></a>
+      <span style="font-size:12px;color:var(--muet);text-align:center">Paiement 100 % sécurisé</span>
+    </aside>
+  </div>
+</div></main>
+<footer class="footer"><div class="wrap">
+  <div class="grille">
+    <div><img src="assets/zied-store-logo-compact-clair.svg" alt="Zied Store" style="height:80px;margin-bottom:16px"><p style="font-size:14px;line-height:1.6;margin:0;max-width:300px">Wear the best. Boutique de vêtements premium en ligne, livrée partout en Tunisie.</p></div>
+    <div><h4>Boutique</h4><ul><li><a href="#">Homme</a></li><li><a href="#">Femme</a></li><li><a href="#">Accessoires</a></li><li><a href="#">Promotions</a></li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="#">Suivi de commande</a></li><li><a href="#">Livraison & retours</a></li><li><a href="#">Guide des tailles</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Newsletter</h4><p style="font-size:14px;margin:0">−10 % sur votre première commande.</p>
+      <form class="newsletter"><label class="sr" for="nl">E-mail</label><input id="nl" type="email" placeholder="Votre e-mail"><button class="btn btn-or" style="height:48px;padding:0 18px">S'inscrire</button></form>
+      <div class="reseaux"><a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="1.8"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a><a href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A853" stroke-width="1.8"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a></div>
+    </div>
+  </div>
+  <div class="bas"><span>© 2026 Zied Store. Tous droits réservés.</span><span>Paiement à la livraison · Carte bancaire</span></div>
+</div></footer>
+
+<nav class="tabbar" aria-label="Navigation mobile">
+  <a href="index.html"><svg class="ico"><use href="#i-home"/></svg>Accueil</a>
+  <a href="#boutique"><svg class="ico"><use href="#i-grid"/></svg>Catégories</a>
+  <a href="#"><svg class="ico"><use href="#i-heart"/></svg>Favoris</a>
+  <a href="panier.html" class="on"><svg class="ico"><use href="#i-cart"/></svg><span class="badge">2</span>Panier</a>
+  <a href="#"><svg class="ico"><use href="#i-user"/></svg>Profil</a>
+</nav>
+</body>
+</html>

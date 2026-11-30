@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord — Zied Store Admin</title>
+<link rel="icon" href="assets/zied-store-icone.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#F2F0EC;color:var(--encre)}
+.admin{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.side{background:var(--noir);color:#CFCFD2;padding:26px 16px;display:flex;flex-direction:column;gap:30px;position:sticky;top:0;height:100vh}
+.side .logo img{height:84px;margin:0 auto}
+.menu{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.menu a{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:12px}
+.menu a:hover{background:var(--noir-3)}
+.menu a.on{background:var(--or-grad);color:#1A1407;font-weight:600}
+.menu .n{margin-left:auto;font-size:11px;font-weight:700;background:var(--promo);color:#fff;border-radius:999px;padding:2px 8px}
+.menu svg{width:20px;height:20px}
+.side .bas-side{margin-top:auto;border-top:1px solid var(--ligne);padding-top:16px}
+.contenu{min-width:0;display:flex;flex-direction:column}
+.top{height:76px;background:#fff;border-bottom:1px solid #E4E0D9;display:flex;align-items:center;gap:16px;padding:0 32px;position:sticky;top:0;z-index:5}
+.top .recherche{background:#F2F0EC;border-color:#E4E0D9;max-width:380px;margin:0}
+.top .recherche input{color:#111}
+.profil{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--or-grad);display:flex;align-items:center;justify-content:center;color:#1A1407;font-weight:700}
+.cloche{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid #E4E0D9;background:#fff;display:flex;align-items:center;justify-content:center}
+.zone{padding:28px 32px 40px;display:flex;flex-direction:column;gap:22px}
+.entete{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.entete h1{margin:0;font-size:28px}
+.entete p{margin:4px 0 0;color:var(--gris);font-size:14px}
+.entete .outils{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.entete select{height:46px;border-radius:12px;border:1px solid #E4E0D9;background:#fff;padding:0 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:#fff;border:1px solid #E4E0D9;border-radius:var(--r-m);padding:20px;display:flex;gap:16px;align-items:center}
+.kpi .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--noir);color:var(--or)}
+.kpi .ic svg{width:26px;height:26px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--gris)}
+.kpi .up{color:var(--ok);font-weight:700;font-size:12px}
+.kpi.noir{background:var(--noir);color:#fff;border-color:var(--noir)}
+.kpi.noir .ic{background:var(--or-grad);color:#1A1407}.kpi.noir span{color:var(--muet)}.kpi.noir .up{color:var(--or-clair)}
+.grille2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.carte{background:#fff;border:1px solid #E4E0D9;border-radius:var(--r-m);padding:22px}
+.carte h2{margin:0;font-size:16px}
+.carte .t{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+.carte .t a{font-size:13px;font-weight:600;color:var(--or-fonce)}
+.chart{width:100%;height:auto;display:block}
+.top-p{display:flex;flex-direction:column;gap:16px}
+.top-p .row{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.top-p .vis{background:var(--carte);border-radius:10px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.top-p .vis img{width:80%}
+.top-p .nom{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+.top-p .nom span{color:var(--gris);font-weight:500}
+.jauge{height:7px;border-radius:4px;background:#EFEBE4;overflow:hidden}.jauge i{display:block;height:100%;background:var(--or-grad);border-radius:4px}
+.tableau{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+.tableau th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);font-weight:600;padding:10px 10px}
+.tableau td{padding:14px 10px;border-top:1px solid #EFEBE4}
+.statut{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.s-att{background:#FFF3D6;color:#7A4A00}.s-conf{background:#E4ECFA;color:#1E3A8A}.s-exp{background:#F3E6C8;color:#6B4A0F}.s-liv{background:#DFF3E8;color:#14653B}.s-ann{background:#FBE1DA;color:#9A2E08}
+.defile{overflow-x:auto}
+.menu-m{display:none}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grille2{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .admin{grid-template-columns:1fr}
+  .side{display:none}
+  .menu-m{display:flex}
+  .top{padding:0 16px;height:68px}
+  .top .recherche{display:none}
+  .zone{padding:20px 16px 32px}
+  .entete .outils{margin-left:0;width:100%}.entete .outils>*{flex:1}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{flex-direction:column;align-items:flex-start;padding:16px;gap:12px}
+  .kpi b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="a-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+  <symbol id="a-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></symbol>
+  <symbol id="a-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></symbol>
+  <symbol id="a-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="a-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="a-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="a-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="a-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+  <symbol id="a-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="a-money" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+  <symbol id="a-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="a-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="a-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<div class="admin">
+  <aside class="side">
+    <a href="admin.html" class="logo"><img src="assets/zied-store-logo-compact-clair.svg" alt="Zied Store"></a>
+    <nav class="menu">
+      <a href="admin.html" class="on"><svg><use href="#a-dash"/></svg>Tableau de bord</a>
+      <a href="#"><svg><use href="#a-box"/></svg>Produits</a>
+      <a href="#"><svg><use href="#a-cart"/></svg>Commandes<span class="n">12</span></a>
+      <a href="#"><svg><use href="#a-users"/></svg>Clients</a>
+      <a href="#"><svg><use href="#a-tag"/></svg>Promotions</a>
+      <a href="#"><svg><use href="#a-list"/></svg>Catégories</a>
+      <a href="#"><svg><use href="#a-star"/></svg>Avis</a>
+      <a href="#"><svg><use href="#a-chart"/></svg>Rapports</a>
+      <a href="#"><svg><use href="#a-gear"/></svg>Paramètres</a>
+    </nav>
+    <nav class="menu bas-side"><a href="#"><svg><use href="#a-out"/></svg>Déconnexion</a></nav>
+  </aside>
+
+  <div class="contenu">
+    <header class="top">
+      <button class="cloche menu-m" aria-label="Menu"><svg class="ico"><use href="#a-menu"/></svg></button>
+      <form class="recherche" role="search"><label class="sr" for="aq">Rechercher</label><input id="aq" placeholder="Rechercher commande, produit, client…"><button aria-label="Rechercher"><svg class="ico" style="width:18px;height:18px;color:#1A1407"><use href="#a-search"/></svg></button></form>
+      <div class="profil">
+        <button class="cloche" aria-label="Notifications"><svg class="ico"><use href="#a-bell"/></svg><span class="badge" style="left:26px">3</span></button>
+        <div class="avatar">Z</div><span>Admin</span>
+      </div>
+    </header>
+
+    <div class="zone">
+      <div class="entete">
+        <div><h1>Tableau de bord</h1><p>Bienvenue — voici l'activité de la boutique (données de démonstration).</p></div>
+        <div class="outils"><select aria-label="Période"><option>30 derniers jours</option><option>7 derniers jours</option><option>Cette année</option></select><a href="#" class="btn btn-noir" style="height:46px"><span style="color:var(--or)">+</span> Ajouter un produit</a></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi noir"><div class="ic"><svg><use href="#a-money"/></svg></div><div><span>Revenus</span><b>25 780 TND</b><span class="up">↑ 18 %</span></div></div>
+        <div class="kpi"><div class="ic"><svg><use href="#a-cart"/></svg></div><div><span>Commandes</span><b>1 248</b><span class="up">↑ 12 %</span></div></div>
+        <div class="kpi"><div class="ic"><svg><use href="#a-users"/></svg></div><div><span>Clients</span><b>3 420</b><span class="up">↑ 8 %</span></div></div>
+        <div class="kpi"><div class="ic"><svg><use href="#a-box"/></svg></div><div><span>Produits actifs</span><b>186</b><span style="color:var(--promo);font-weight:700;font-size:12px">7 en stock faible</span></div></div>
+      </div>
+
+      <div class="grille2">
+        <div class="carte">
+          <div class="t"><h2>Ventes des 30 derniers jours</h2><a href="#">Voir le rapport →</a></div>
+          <svg class="chart" viewBox="0 0 720 260" role="img" aria-label="Courbe des ventes sur 30 jours, en hausse">
+            <defs><linearGradient id="aire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4A853" stop-opacity=".45"/><stop offset="1" stop-color="#D4A853" stop-opacity="0"/></linearGradient>
+            <linearGradient id="trait" x1="0" x2="1"><stop offset="0" stop-color="#A97C2F"/><stop offset="1" stop-color="#E9C878"/></linearGradient></defs>
+            <g stroke="#EFEBE4"><line x1="40" y1="30" x2="710" y2="30"/><line x1="40" y1="90" x2="710" y2="90"/><line x1="40" y1="150" x2="710" y2="150"/><line x1="40" y1="210" x2="710" y2="210"/></g>
+            <g font-size="11" fill="#8A867E" font-family="Montserrat"><text x="0" y="34">3k</text><text x="0" y="94">2k</text><text x="0" y="154">1k</text><text x="6" y="214">0</text>
+              <text x="40" y="244">1 nov</text><text x="190" y="244">8 nov</text><text x="345" y="244">15 nov</text><text x="500" y="244">22 nov</text><text x="660" y="244">30 nov</text></g>
+            <path d="M40 180 L95 160 L150 172 L205 140 L260 150 L315 118 L370 132 L425 104 L480 96 L535 112 L590 78 L645 70 L710 40 L710 210 L40 210 Z" fill="url(#aire)"/>
+            <path d="M40 180 L95 160 L150 172 L205 140 L260 150 L315 118 L370 132 L425 104 L480 96 L535 112 L590 78 L645 70 L710 40" fill="none" stroke="url(#trait)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="645" cy="70" r="7" fill="#fff" stroke="#D4A853" stroke-width="3"/>
+            <g transform="translate(596 22)"><rect width="98" height="32" rx="8" fill="#0B0B0C"/><text x="49" y="21" text-anchor="middle" fill="#F2D98F" font-size="13" font-weight="700" font-family="Montserrat">2 850 TND</text></g>
+          </svg>
+        </div>
+        <div class="carte">
+          <div class="t"><h2>Top produits</h2><a href="#">Tout voir</a></div>
+          <div class="top-p">
+            <div class="row"><div class="vis"><img src="assets/produits/hoodie-noir.svg" alt=""></div><div><div class="nom">Hoodie Signature <span>214 ventes</span></div><div class="jauge"><i style="width:92%"></i></div></div></div>
+            <div class="row"><div class="vis"><img src="assets/produits/tshirt-noir.svg" alt=""></div><div><div class="nom">T-shirt Crown <span>168 ventes</span></div><div class="jauge"><i style="width:72%"></i></div></div></div>
+            <div class="row"><div class="vis"><img src="assets/produits/sneaker-blanc.svg" alt=""></div><div><div class="nom">Sneakers Urban <span>121 ventes</span></div><div class="jauge"><i style="width:52%"></i></div></div></div>
+            <div class="row"><div class="vis"><img src="assets/produits/cap-noir.svg" alt=""></div><div><div class="nom">Casquette Gold <span>96 ventes</span></div><div class="jauge"><i style="width:41%"></i></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carte">
+        <div class="t"><h2>Dernières commandes</h2><a href="#">Toutes les commandes →</a></div>
+        <div class="defile"><table class="tableau">
+          <thead><tr><th>Commande</th><th>Client</th><th>Date</th><th>Ville</th><th>Paiement</th><th>Total</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td><b>#ZS-2048</b></td><td>Yasmine Ben Ali</td><td>30 nov.</td><td>Tunis</td><td>À la livraison</td><td><b>278 TND</b></td><td><span class="statut s-att">En attente</span></td></tr>
+            <tr><td><b>#ZS-2047</b></td><td>Mehdi Karoui</td><td>30 nov.</td><td>Sfax</td><td>Carte</td><td><b>134 TND</b></td><td><span class="statut s-conf">Confirmée</span></td></tr>
+            <tr><td><b>#ZS-2046</b></td><td>Ines Mabrouk</td><td>29 nov.</td><td>Sousse</td><td>À la livraison</td><td><b>89 TND</b></td><td><span class="statut s-exp">Expédiée</span></td></tr>
+            <tr><td><b>#ZS-2045</b></td><td>Karim Trabelsi</td><td>29 nov.</td><td>Nabeul</td><td>Carte</td><td><b>408 TND</b></td><td><span class="statut s-liv">Livrée</span></td></tr>
+            <tr><td><b>#ZS-2044</b></td><td>Sarra Hammami</td><td>28 nov.</td><td>Bizerte</td><td>À la livraison</td><td><b>139 TND</b></td><td><span class="statut s-ann">Annulée</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

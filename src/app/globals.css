@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Tokens repris de site/style.css (:root) */
+:root {
+  --noir: #0b0b0c;
+  --noir-2: #141416;
+  --noir-3: #1d1d20;
+  --ligne: #2a2a2f;
+  --or: #d4a853;
+  --or-clair: #f2d98f;
+  --or-fonce: #a97c2f;
+  --or-grad: linear-gradient(135deg, #f6e3a8 0%, #d4a853 45%, #a97c2f 75%, #e9c878 100%);
+  --texte: #f5f5f4;
+  --muet: #a6a6ac;
+  --creme: #f4f2ee;
+  --carte: #e8e5df;
+  --encre: #121212;
+  --gris: #5e5e63;
+  --promo: #e0533a;
+  --ok: #2f9e62;
+}
+
+@theme inline {
+  --color-noir: var(--noir);
+  --color-noir-2: var(--noir-2);
+  --color-noir-3: var(--noir-3);
+  --color-ligne: var(--ligne);
+  --color-or: var(--or);
+  --color-or-clair: var(--or-clair);
+  --color-or-fonce: var(--or-fonce);
+  --color-texte: var(--texte);
+  --color-muet: var(--muet);
+  --color-creme: var(--creme);
+  --color-carte: var(--carte);
+  --color-encre: var(--encre);
+  --color-gris: var(--gris);
+  --color-promo: var(--promo);
+  --color-ok: var(--ok);
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-titre: var(--font-cinzel), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+@utility text-or {
+  background: var(--or-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-or-grad {
+  background: var(--or-grad);
+}
+
+@utility eyebrow {
+  font-family: var(--font-titre);
+  letter-spacing: 0.35em;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+body {
+  background: var(--noir);
+  color: var(--texte);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

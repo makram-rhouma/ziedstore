@@ -4,6 +4,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TabBar } from "@/components/layout/TabBar";
 import { WhatsApp } from "@/components/layout/WhatsApp";
+import { Intro } from "@/components/accueil/Intro";
+import { Curseur } from "@/components/motion/Curseur";
 
 export default async function LayoutBoutique({ children }: { children: React.ReactNode }) {
   const s = await getSettings();
@@ -19,6 +21,8 @@ export default async function LayoutBoutique({ children }: { children: React.Rea
       <Footer s={s} logo={logo} />
       <TabBar />
       <WhatsApp numero={s.whatsapp} />
+      <Curseur />
+      <Intro />
     </>
   );
 }

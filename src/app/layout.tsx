@@ -30,7 +30,15 @@ export const viewport: Viewport = { themeColor: "#0B0B0C" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${montserrat.variable} ${cinzel.variable} ${greatVibes.variable}`}>
+    <html lang="fr" className={`${montserrat.variable} ${cinzel.variable} ${greatVibes.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Masque l'intro avant le premier rendu si déjà vue ou si reduced-motion */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("zs-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("sans-intro")}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

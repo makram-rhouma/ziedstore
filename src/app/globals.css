@@ -88,6 +88,54 @@
   outline-offset: 2px;
 }
 
+/* ---------- Intro ---------- */
+html.sans-intro .intro { display: none; }
+.intro-trait { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trait 0.5s ease-out forwards; }
+.intro-nom { clip-path: inset(0 100% 0 0); animation: ecrire 0.4s 0.4s ease-out forwards; }
+.intro-logo { animation: fondu-sortie 0.2s 0.85s ease-in forwards; }
+.intro-rideau { animation: rideau-g 0.4s 0.85s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.intro-rideau-d { animation-name: rideau-d; }
+@keyframes trait { to { stroke-dashoffset: 0; } }
+@keyframes ecrire { to { clip-path: inset(0 0 0 0); } }
+@keyframes fondu-sortie { to { opacity: 0; transform: scale(0.96); } }
+@keyframes rideau-g { to { transform: translateX(-100%); } }
+@keyframes rideau-d { to { transform: translateX(100%); } }
+
+/* ---------- Effets ---------- */
+@keyframes faisceau { 0%, 70% { transform: translateX(-60vw) rotate(32deg); opacity: 0; } 78% { opacity: 1; } 100% { transform: translateX(80vw) rotate(32deg); opacity: 0; } }
+@keyframes derive { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-40px, 18px, 0); } }
+@keyframes reflet { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+@utility reflet {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+  }
+  &:hover::before { animation: reflet 0.8s ease-out; }
+}
+
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e3dfd7;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(242 217 143 / 0.35), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+}
+
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 

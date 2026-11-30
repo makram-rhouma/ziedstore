@@ -28,7 +28,7 @@ export function TabBar() {
         return (
           <Link key={href} href={href} aria-current={on ? "page" : undefined} className={`relative flex min-h-12 flex-col items-center justify-center gap-1 text-[11px] font-medium ${on ? "text-or-fonce" : ""}`}>
             {on && <motion.span layoutId="onglet-actif" className="absolute -top-1.5 h-[3px] w-8 rounded-full bg-or-grad" transition={{ type: "spring", stiffness: 500, damping: 35 }} />}
-            <span className="relative">
+            <span className="relative" {...(href === "/panier" ? { "data-cible-panier": "" } : {})}>
               <Icone className="size-[22px]" strokeWidth={on ? 2.2 : 1.7} />
               {href === "/panier" && hydrate && nb > 0 && (
                 <span className="absolute -right-2.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-promo px-1 text-[10px] font-bold text-white">{nb}</span>

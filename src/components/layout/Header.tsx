@@ -67,7 +67,7 @@ export function Header({ logo }: { logo: string }) {
             <Heart className="size-[22px]" />
           </Link>
           <button
-            id="icone-panier"
+            data-cible-panier
             onClick={() => ouvrirPanier(true)}
             className="relative grid size-11 place-items-center rounded-s text-[#D8D8DA] hover:bg-noir-3"
             aria-label={`Panier, ${hydrate ? nb : 0} article${nb > 1 ? "s" : ""}`}

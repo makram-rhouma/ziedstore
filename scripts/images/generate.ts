@@ -106,9 +106,16 @@ async function main() {
   let supabase: import("@supabase/supabase-js").SupabaseClient | null = null;
   if (o.upload) {
     process.loadEnvFile(join(RACINE, ".env.local"));
-    if (!process.env.SUPABASE_SECRET_KEY) throw new Error("--upload : ajoutez SUPABASE_SECRET_KEY dans .env.local (jamais dans le code).");
     const { createClient } = await import("@supabase/supabase-js");
-    supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+    if (process.env.SUPABASE_SECRET_KEY) {
+      supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+    } else if (existsSync(join(RACINE, ".admin-test.local"))) {
+      // Sans clé secrète : connexion avec le compte admin de test (les règles de stockage autorisent les admins)
+      const [email, password] = readFileSync(join(RACINE, ".admin-test.local"), "utf8").trim().split(/\r?\n/);
+      supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw new Error(`Connexion admin de test impossible : ${error.message}`);
+    } else throw new Error("--upload : ajoutez SUPABASE_SECRET_KEY dans .env.local, ou créez l'admin de test (npm run admin:test).");
   }
   const manifeste: Record<string, string> = existsSync(MANIFESTE) ? JSON.parse(readFileSync(MANIFESTE, "utf8")) : {};
 

@@ -11,7 +11,10 @@
     "test": "node --test src/**/*.test.ts",
     "pdf:apercu": "tsx scripts/apercu-pdf.tsx",
     "images": "tsx scripts/images/generate.ts",
-    "images:logo": "tsx scripts/images/incruster-logo.ts"
+    "images:logo": "tsx scripts/images/incruster-logo.ts",
+    "seed": "tsx scripts/seed.ts",
+    "admin:test": "tsx scripts/creer-admin-test.ts",
+    "3d": "tsx scripts/generate-3d.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

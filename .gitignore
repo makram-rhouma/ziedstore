@@ -11,3 +11,7 @@ supabase/.temp/
 generated/
 next-env.d.ts
 *.tsbuildinfo
+
+# Notes et identifiants locaux (jamais commités)
+A-FAIRE-PAR-MOI.md
+.admin-test.local

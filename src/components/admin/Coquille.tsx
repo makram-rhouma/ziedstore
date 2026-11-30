@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { FileText, Home, LayoutDashboard, Menu, Package, PhoneCall, Settings, ShoppingBag, Tags, Users, X, Image as ImageIcon } from "lucide-react";
-import { useState } from "react";
+import { FileText, Home, LayoutDashboard, Menu, Moon, Package, PhoneCall, Search, Settings, ShoppingBag, Sun, Tags, Users, X, Image as ImageIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PaletteAdmin } from "./PaletteAdmin";
 import { Zellige } from "@/components/decor/Zellige";
 
 const NAV = [
@@ -23,6 +24,16 @@ const BAS = ["/admin", "/admin/a-appeler", "/admin/commandes", "/admin/produits"
 export function Coquille({ children, aAppeler, nom }: { children: React.ReactNode; aAppeler: number; nom: string }) {
   const chemin = usePathname();
   const [menu, setMenu] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [clair, setClair] = useState(false);
+  useEffect(() => setClair(localStorage.getItem("zs-admin-theme") === "clair"), []);
+  const basculerTheme = () => setClair((c) => { localStorage.setItem("zs-admin-theme", c ? "sombre" : "clair"); return !c; });
+  const outils = (
+    <>
+      <button type="button" onClick={() => setPalette(true)} className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE] hover:bg-white/5"><Search className="size-[18px]" /> Rechercher <kbd className="ml-auto rounded border border-white/15 px-1.5 text-[10px]">Ctrl K</kbd></button>
+      <button type="button" onClick={basculerTheme} className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE] hover:bg-white/5">{clair ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />} Mode {clair ? "sombre" : "clair"}</button>
+    </>
+  );
   const actif = (href: string) => (href === "/admin" ? chemin === "/admin" : chemin.startsWith(href));
   const badge = (n: number) => n > 0 && <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-promo px-1.5 text-[11px] font-bold text-white">{n}</span>;
 
@@ -38,13 +49,15 @@ export function Coquille({ children, aAppeler, nom }: { children: React.ReactNod
     ));
 
   return (
-    <div className="relative min-h-dvh bg-noir text-texte">
+    <div className={`relative min-h-dvh bg-noir text-texte ${clair ? "admin-clair" : ""}`}>
+      <PaletteAdmin ouvert={palette} setOuvert={setPalette} />
       <Zellige opacite={0.035} className="fixed" />
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-ligne bg-black/80 p-4 backdrop-blur-xl lg:flex">
         <Link href="/admin" className="mb-2 flex justify-center"><Image src="/logo/zied-store-logo-compact-clair.svg" alt="Zied Store" width={590} height={536} className="h-16 w-auto" /></Link>
         <p className="mb-5 text-center font-script text-2xl text-or-clair">Ahla w sahla</p>
         <nav className="flex flex-col gap-1" aria-label="Administration">{liens()}</nav>
         <div className="mt-auto flex flex-col gap-1 border-t border-ligne pt-3 text-sm">
+          {outils}
           <p className="truncate px-3 text-muet">{nom}</p>
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE] hover:bg-white/5"><Home className="size-[18px]" /> Voir la boutique</Link>
         </div>
@@ -54,7 +67,7 @@ export function Coquille({ children, aAppeler, nom }: { children: React.ReactNod
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ligne bg-noir/80 px-3 backdrop-blur-xl lg:hidden">
         <button type="button" onClick={() => setMenu(true)} className="grid size-11 place-items-center" aria-label="Menu"><Menu className="size-6" /></button>
         <span className="font-script text-2xl text-or-clair">Ahla w sahla</span>
-        <Link href="/" className="grid size-11 place-items-center" aria-label="Voir la boutique"><Home className="size-5" /></Link>
+        <button type="button" onClick={() => setPalette(true)} className="grid size-11 place-items-center" aria-label="Rechercher"><Search className="size-5" /></button>
       </header>
       <AnimatePresence>
         {menu && (
@@ -64,6 +77,7 @@ export function Coquille({ children, aAppeler, nom }: { children: React.ReactNod
               initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", stiffness: 380, damping: 38 }}>
               <button type="button" onClick={() => setMenu(false)} className="mb-2 grid size-11 place-items-center self-end" aria-label="Fermer"><X /></button>
               {liens(() => setMenu(false))}
+              <div className="mt-auto flex flex-col gap-1 border-t border-ligne pt-3 text-sm">{outils}<Link href="/" className="flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[#C9C9CE]"><Home className="size-[18px]" /> Voir la boutique</Link></div>
             </motion.nav>
           </div>
         )}

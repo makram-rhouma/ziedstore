@@ -20,7 +20,7 @@ export default async function Accueil() {
 
   return (
     <>
-      <Hero slides={cms.slides} />
+      <Hero slides={cms.slides} theme={s.theme_event} />
       <Avantages features={cms.features} />
 
       <Categories categories={cms.categories.map((c) => ({ id: c.id, name: c.name, slug: c.slug, image: c.image_url || IMAGE_CATEGORIE[c.slug] || "/produits/hoodie-noir.svg" }))} />

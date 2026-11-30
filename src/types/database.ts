@@ -822,6 +822,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_comptes: {
+        Args: never
+        Returns: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          role: string
+        }[]
+      }
+      admin_definir_role: {
+        Args: { p_email: string; p_role: string }
+        Returns: undefined
+      }
       admin_set_order_items: {
         Args: { p_items: Json; p_order_id: string; p_shipping_fee?: number }
         Returns: undefined

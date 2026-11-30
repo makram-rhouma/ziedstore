@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Database } from "@/types/database";
 import { Zellige } from "@/components/decor/Zellige";
 import { Magnetique } from "@/components/motion/Magnetique";
+import { DecorSaisonnier } from "@/components/decor/DecorSaisonnier";
 
 type Slide = Database["public"]["Tables"]["hero_slides"]["Row"];
 const DUREE = 6500;
@@ -27,7 +28,7 @@ function Mots({ texte, className = "", decalage = 0 }: { texte: string; classNam
   ));
 }
 
-export function Hero({ slides }: { slides: Slide[] }) {
+export function Hero({ slides, theme = "aucun" }: { slides: Slide[]; theme?: string }) {
   const [i, setI] = useState(0);
   const [pause, setPause] = useState(false);
   const zone = useRef<HTMLElement>(null);
@@ -71,6 +72,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
       onMouseLeave={() => setPause(false)}
     >
       <Zellige opacite={0.06} />
+      <DecorSaisonnier theme={theme} />
       {/* Rayons dorés fixes + faisceau qui balaie la scène */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-52 left-[58%] h-[900px] w-[3px] rotate-[32deg] bg-gradient-to-b from-transparent via-or-clair to-transparent opacity-70 blur-[1px]" />

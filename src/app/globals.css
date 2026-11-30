@@ -169,3 +169,21 @@ body {
 
 /* Lignes / cartes de l'admin qui apparaissent en cascade */
 @keyframes apparaitre { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Admin en mode clair : on redéfinit les tokens dans la zone admin (la sidebar reste noire) */
+.admin-clair {
+  --noir: #f4f2ee;
+  --noir-2: #ffffff;
+  --noir-3: #ece9e3;
+  --ligne: #ddd8ce;
+  --texte: #121212;
+  --muet: #5e5e63;
+  --or-clair: #8a6420;
+}
+.admin-clair aside, .admin-clair aside * { --texte: #f5f5f4; --muet: #a6a6ac; --ligne: #2a2a2f; --or-clair: #f2d98f; }
+.admin-clair .verre { background: rgb(255 255 255 / 0.85); border-color: #ddd8ce; }
+@keyframes croitre { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Décor saisonnier */
+@keyframes balance { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes lueur { from { opacity: 0.4; } to { opacity: 1; } }

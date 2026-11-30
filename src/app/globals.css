@@ -63,6 +63,34 @@
   color: var(--or);
 }
 
+/* Grain discret sur fond noir */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Verre sombre (header, panneaux) */
+@utility verre {
+  background: rgb(20 20 22 / 0.7);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgb(212 168 83 / 0.14);
+}
+
+:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
 body {
   background: var(--noir);
   color: var(--texte);

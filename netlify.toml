@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Runtime Next.js (fonctions serveur, ISR, middleware) : déclaré pour les builds lancés depuis GitHub
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

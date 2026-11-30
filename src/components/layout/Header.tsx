@@ -90,7 +90,7 @@ export function Header({ logo }: { logo: string }) {
             data-cible-panier
             onClick={() => ouvrirPanier(true)}
             className="relative grid size-11 place-items-center rounded-s text-[#D8D8DA] hover:bg-noir-3"
-            aria-label={`Panier, ${hydrate ? nb : 0} article${nb > 1 ? "s" : ""}`}
+            aria-label={`Panier, ${hydrate ? nb : 0} article${hydrate && nb > 1 ? "s" : ""}`}
           >
             <ShoppingBag className="size-[22px]" />
             {hydrate && nb > 0 && (

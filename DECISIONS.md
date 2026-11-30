@@ -17,3 +17,9 @@ Choix mineurs faits sans te demander, pour ne pas bloquer. Chacun se change faci
 | Tableau de bord, clients | Calculs en JS sur ≤ 5 000 commandes | Passer à une vue SQL si le volume augmente |
 | Scroll horizontal des catégories | `motion` au lieu de GSAP | Une dépendance de moins, même effet |
 | Netlify | Site `zied-store`, équipe `makram-benrhouma`, seules les 2 variables `NEXT_PUBLIC_*` configurées | La clé secrète reste en local |
+| Squelette de chargement global | Supprimé (`loading.tsx`) | Il affichait une grille de cartes sur toutes les pages et créait une frontière Suspense qui perturbait l'hydratation en ligne |
+| Métadonnées | `htmlLimitedBots: /.*/` : toujours dans `<head>` | Même HTML pour navigateurs et robots, quel que soit le cache CDN |
+| Couleurs AA | Or texte sur fond clair `#7A5A1E`, rouge promo `#B83D28` | Contraste ≥ 4,5:1 (la maquette utilisait `#A97C2F` et `#E0533A`) |
+| Polices | WOFF2 sous-ensemble latin dans `src/fonts/` | Originaux TTF conservés dans `site/assets/fonts/` |
+| Pages inexistantes | Contenu 404 avec `noindex`, mais statut HTTP 200 sur Netlify (ISR) | Sans effet SEO ; à revoir si besoin |
+| Déploiement | Fait depuis le poste avec `netlify deploy --build --prod` | Le dépôt GitHub n'est pas encore relié au site (voir A-FAIRE-PAR-MOI.md) |

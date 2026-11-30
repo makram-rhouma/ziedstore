@@ -10,10 +10,12 @@ import { nbArticles, usePanier } from "@/stores/panier";
 import { useHydrate } from "@/lib/use-hydrate";
 import { Zellige } from "@/components/decor/Zellige";
 import { NAV } from "./liens";
+import { PaletteRecherche } from "./PaletteRecherche";
 
 export function Header({ logo }: { logo: string }) {
   const chemin = usePathname();
   const [menu, setMenu] = useState(false);
+  const [palette, setPalette] = useState(false);
   const hydrate = useHydrate();
   const nb = usePanier(nbArticles);
   const ouvrirPanier = usePanier((s) => s.setOuvert);
@@ -29,7 +31,7 @@ export function Header({ logo }: { logo: string }) {
     };
   }, [menu]);
 
-  const actif = (href: string) => (href === "/" ? chemin === "/" : href === "/boutique" ? chemin === "/boutique" : false);
+  const actif = (href: string) => (href === "/" ? chemin === "/" : href === "/boutique" ? chemin.startsWith("/boutique") || chemin.startsWith("/categorie") : chemin === href);
 
   return (
     <header className="sticky top-0 z-40 border-b border-ligne bg-noir/75 backdrop-blur-xl backdrop-saturate-150">
@@ -51,13 +53,13 @@ export function Header({ logo }: { logo: string }) {
           ))}
         </nav>
 
-        <form action="/recherche" role="search" className="ml-auto hidden h-11 max-w-[320px] flex-1 items-center rounded-full border border-ligne bg-noir-3 pl-[18px] pr-1 lg:flex">
-          <label htmlFor="q" className="sr-only">Rechercher</label>
-          <input id="q" name="q" placeholder="Rechercher un produit…" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-muet" />
-          <button className="grid size-9 place-items-center rounded-full bg-or-grad text-[#1A1407]" aria-label="Lancer la recherche">
-            <Search className="size-[18px]" />
-          </button>
-        </form>
+        <button type="button" onClick={() => setPalette(true)} aria-label="Rechercher un produit (Ctrl+K)"
+          className="ml-auto hidden h-11 max-w-[320px] flex-1 items-center rounded-full border border-ligne bg-noir-3 pl-[18px] pr-1 text-left text-sm text-muet transition-colors hover:border-or/50 lg:flex">
+          <span className="flex-1">Rechercher un produit…</span>
+          <kbd className="mr-2 rounded border border-ligne px-1.5 text-[11px]">Ctrl K</kbd>
+          <span className="grid size-9 place-items-center rounded-full bg-or-grad text-[#1A1407]"><Search className="size-[18px]" /></span>
+        </button>
+        <PaletteRecherche ouvert={palette} setOuvert={setPalette} />
 
         <div className="flex gap-1">
           <Link href="/compte" className="hidden size-11 place-items-center rounded-s text-[#D8D8DA] hover:bg-noir-3 lg:grid" aria-label="Mon compte">

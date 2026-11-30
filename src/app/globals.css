@@ -156,3 +156,13 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Double curseur de prix : seules les poignées captent le pointeur */
+.curseur-prix { appearance: none; background: transparent; pointer-events: none; }
+.curseur-prix::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid var(--or-fonce); box-shadow: 0 2px 8px rgb(0 0 0 / 0.2); cursor: grab; }
+.curseur-prix::-moz-range-thumb { pointer-events: auto; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--or-fonce); cursor: grab; }
+.curseur-prix::-webkit-slider-runnable-track, .curseur-prix::-moz-range-track { background: transparent; }
+
+/* View Transition carte → fiche produit */
+::view-transition-group(produit-photo) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }

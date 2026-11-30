@@ -10,6 +10,7 @@ import { usePanier } from "@/stores/panier";
 import { useFavoris } from "@/stores/favoris";
 import { useHydrate } from "@/lib/use-hydrate";
 import { volVersPanier } from "@/lib/vol-panier";
+import { useNaviguerAvecTransition } from "@/lib/transition-vue";
 
 const NOUVEAU_JOURS = 30;
 const IMAGE_SECOURS = "/produits/hoodie-noir.svg";
@@ -63,6 +64,7 @@ export function CarteProduit({ p, priorite = false }: { p: ProduitCarte; priorit
   const [choix, setChoix] = useState(false);
   const ajouter = usePanier((s) => s.ajouter);
   const visuel = useRef<HTMLDivElement>(null);
+  const naviguer = useNaviguerAvecTransition();
 
   const images = p.images.filter((im) => !im.color_name || im.color_name === couleur);
   const img1 = images[0]?.url ?? p.images[0]?.url ?? IMAGE_SECOURS;
@@ -101,7 +103,7 @@ export function CarteProduit({ p, priorite = false }: { p: ProduitCarte; priorit
         }}
         className="relative aspect-[4/5] overflow-hidden rounded-m bg-carte"
       >
-        <Link href={`/produit/${p.slug}`} className="absolute inset-0" aria-label={p.name}>
+        <Link href={`/produit/${p.slug}`} className="absolute inset-0" aria-label={p.name} onClick={(e) => naviguer(`/produit/${p.slug}`, visuel.current, e)}>
           <Image src={img1} alt={p.name} fill priority={priorite} unoptimized={img1.endsWith(".svg")} sizes="(min-width:1024px) 25vw, 50vw"
             className={`transition-[opacity,transform] duration-500 group-hover:scale-[1.04] ${img1.endsWith(".svg") ? "object-contain p-[11%]" : "object-cover"} ${img2 ? "group-hover:opacity-0" : ""}`} />
           {img2 && (

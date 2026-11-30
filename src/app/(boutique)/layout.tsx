@@ -6,6 +6,7 @@ import { TabBar } from "@/components/layout/TabBar";
 import { WhatsApp } from "@/components/layout/WhatsApp";
 import { Intro } from "@/components/accueil/Intro";
 import { Curseur } from "@/components/motion/Curseur";
+import { FinTransition } from "@/lib/transition-vue";
 
 export default async function LayoutBoutique({ children }: { children: React.ReactNode }) {
   const s = await getSettings();
@@ -23,6 +24,7 @@ export default async function LayoutBoutique({ children }: { children: React.Rea
       <WhatsApp numero={s.whatsapp} />
       <Curseur />
       <Intro />
+      <FinTransition />
     </>
   );
 }

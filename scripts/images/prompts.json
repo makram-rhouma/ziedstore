@@ -1,0 +1,415 @@
+{
+  "_note": "Prompts en anglais (mieux compris par les modèles). Jamais de logo ni de texte : on incruste le logo ensuite (incruster-logo.ts).",
+  "images": [
+    {
+      "nom": "hero-homme",
+      "positif": "young stylish man wearing a black premium hoodie and sunglasses, dark luxury studio, dramatic golden rim light, diagonal gold light streaks, black and gold color grading, fashion editorial photography, 85mm, high detail, empty space on the left for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1920,
+      "hauteur": 1080,
+      "seed": 1042,
+      "bucket": "media",
+      "dossier": "hero"
+    },
+    {
+      "nom": "hero-homme-mobile",
+      "positif": "young stylish man wearing a black premium hoodie and sunglasses, dark luxury studio, dramatic golden rim light, diagonal gold light streaks, black and gold color grading, fashion editorial photography, 85mm, high detail, empty space on the left for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1080,
+      "hauteur": 1350,
+      "seed": 1043,
+      "bucket": "media",
+      "dossier": "hero"
+    },
+    {
+      "nom": "hero-femme",
+      "positif": "elegant young woman wearing a black oversized hoodie, dark luxury studio, golden rim light, silk gold ribbon floating, fashion editorial, black and gold palette, empty space on the left for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1920,
+      "hauteur": 1080,
+      "seed": 1044,
+      "bucket": "media",
+      "dossier": "hero"
+    },
+    {
+      "nom": "hero-femme-mobile",
+      "positif": "elegant young woman wearing a black oversized hoodie, dark luxury studio, golden rim light, silk gold ribbon floating, fashion editorial, black and gold palette, empty space on the left for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1080,
+      "hauteur": 1350,
+      "seed": 1045,
+      "bucket": "media",
+      "dossier": "hero"
+    },
+    {
+      "nom": "cat-homme",
+      "positif": "black hoodie product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1024,
+      "seed": 1046,
+      "bucket": "media",
+      "dossier": "categories"
+    },
+    {
+      "nom": "cat-femme",
+      "positif": "beige t-shirt product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1024,
+      "seed": 1047,
+      "bucket": "media",
+      "dossier": "categories"
+    },
+    {
+      "nom": "cat-accessoires",
+      "positif": "black cap product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1024,
+      "seed": 1048,
+      "bucket": "media",
+      "dossier": "categories"
+    },
+    {
+      "nom": "cat-chaussures",
+      "positif": "white sneakers product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1024,
+      "seed": 1049,
+      "bucket": "media",
+      "dossier": "categories"
+    },
+    {
+      "nom": "cat-vestes",
+      "positif": "black bomber jacket product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1024,
+      "seed": 1050,
+      "bucket": "media",
+      "dossier": "categories"
+    },
+    {
+      "nom": "cat-pantalons",
+      "positif": "black jogger pants product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1024,
+      "seed": 1051,
+      "bucket": "media",
+      "dossier": "categories"
+    },
+    {
+      "nom": "produit-hoodie-signature-zied-noir",
+      "positif": "black premium heavyweight hoodie, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1052,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-hoodie-signature-zied-gris",
+      "positif": "heather grey premium heavyweight hoodie, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1053,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-hoodie-signature-zied-beige",
+      "positif": "beige premium heavyweight hoodie, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1054,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-t-shirt-essential-crown-beige",
+      "positif": "beige crew neck cotton t-shirt, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1055,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-t-shirt-essential-crown-blanc",
+      "positif": "white crew neck cotton t-shirt, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1056,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-t-shirt-essential-crown-noir",
+      "positif": "black crew neck cotton t-shirt, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1057,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-t-shirt-oversize-femme-blanc",
+      "positif": "white oversized women's t-shirt, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1058,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-t-shirt-oversize-femme-beige",
+      "positif": "beige oversized women's t-shirt, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1059,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-robe-midi-elegance-bordeaux",
+      "positif": "burgundy elegant midi dress, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1060,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-robe-midi-elegance-noir",
+      "positif": "black elegant midi dress, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1061,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-robe-satin-nuit-noir",
+      "positif": "black satin slip dress, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1062,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-robe-satin-nuit-olive",
+      "positif": "olive green satin slip dress, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1063,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-casquette-brodee-gold-noir",
+      "positif": "black baseball cap with small gold embroidered crown, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1064,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-casquette-brodee-gold-blanc",
+      "positif": "white baseball cap with small gold embroidered crown, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1065,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-casquette-brodee-gold-beige",
+      "positif": "beige baseball cap with small gold embroidered crown, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1066,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-sneakers-urban-white-blanc",
+      "positif": "white minimalist leather sneakers, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1067,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-sneakers-urban-white-noir",
+      "positif": "black minimalist leather sneakers, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1068,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-veste-bomber-premium-noir",
+      "positif": "black premium bomber jacket, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1069,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-veste-bomber-premium-olive",
+      "positif": "olive green premium bomber jacket, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1070,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-veste-teddy-femme-beige",
+      "positif": "beige women's cropped teddy jacket, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1071,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-veste-teddy-femme-noir",
+      "positif": "black women's cropped teddy jacket, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1072,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-pantalon-jogger-luxe-gris",
+      "positif": "heather grey tapered jogger pants, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1073,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-pantalon-jogger-luxe-noir",
+      "positif": "black tapered jogger pants, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1074,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-pantalon-large-femme-beige",
+      "positif": "beige women's wide-leg pleated trousers, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1075,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-pantalon-large-femme-noir",
+      "positif": "black women's wide-leg pleated trousers, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1076,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-hoodie-zip-femme-gris",
+      "positif": "heather grey women's zip-up hoodie, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1077,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "produit-hoodie-zip-femme-bordeaux",
+      "positif": "burgundy women's zip-up hoodie, product photo, centered, floating, soft shadow, light warm grey seamless background, e-commerce studio lighting, ultra clean, high detail, sharp focus",
+      "negatif": "text, watermark, logo, letters, signature, blurry, deformed hands, extra fingers, low quality, oversaturated, cropped, mannequin, person",
+      "largeur": 1024,
+      "hauteur": 1280,
+      "seed": 1078,
+      "bucket": "products",
+      "dossier": "demo"
+    },
+    {
+      "nom": "promo-50",
+      "positif": "black hoodie on dark background with golden light, luxury sale banner, black and gold, space on the left for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1600,
+      "hauteur": 700,
+      "seed": 1079,
+      "bucket": "media",
+      "dossier": "bannieres"
+    },
+    {
+      "nom": "ramadan",
+      "positif": "elegant black and gold background with subtle Tunisian zellige pattern, golden lanterns and crescent, luxury, space for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1600,
+      "hauteur": 700,
+      "seed": 1080,
+      "bucket": "media",
+      "dossier": "bannieres"
+    },
+    {
+      "nom": "aid",
+      "positif": "elegant black and gold background with subtle Tunisian zellige pattern, golden lanterns and crescent, festive sparkles, luxury, space for text",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1600,
+      "hauteur": 700,
+      "seed": 1081,
+      "bucket": "media",
+      "dossier": "bannieres"
+    },
+    {
+      "nom": "a-propos",
+      "positif": "Tunisian fashion boutique interior, black and gold, Sidi Bou Said blue door detail, warm light, elegant clothing racks, no people",
+      "negatif": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality, oversaturated",
+      "largeur": 1600,
+      "hauteur": 900,
+      "seed": 1082,
+      "bucket": "media",
+      "dossier": "pages"
+    }
+  ]
+}

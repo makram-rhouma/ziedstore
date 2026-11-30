@@ -2,16 +2,19 @@
 import Image from "next/image";
 import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { enregistrerPhotos } from "@/actions/admin-produits";
 import { televerserImage } from "@/lib/upload";
 import { Triable } from "@/components/admin/Triable";
 
-type Photo = { url: string; color_name: string | null };
+export type Photo = { url: string; color_name: string | null };
 
-/** Upload multiple par glisser-déposer, recadrage 4:5 optionnel, réordonnancement, photo par couleur. */
-export function Photos({ id, initiales, couleurs }: { id: string; initiales: Photo[]; couleurs: string[] }) {
+/**
+ * Upload multiple par glisser-déposer, recadrage 4:5 optionnel, réordonnancement, photo par couleur.
+ * Sans `id` (création), les photos remontent via `onChange` et sont rattachées au produit à sa création.
+ */
+export function Photos({ id, initiales, couleurs, onChange, dossier }: { id: string | null; initiales: Photo[]; couleurs: string[]; onChange?: (p: Photo[]) => void; dossier?: string }) {
   const router = useRouter();
   const [photos, setPhotos] = useState(initiales);
   const [envoi, setEnvoi] = useState(0);
@@ -20,6 +23,10 @@ export function Photos({ id, initiales, couleurs }: { id: string; initiales: Pho
   const [enCours, demarrer] = useTransition();
   const entree = useRef<HTMLInputElement>(null);
   const modifie = JSON.stringify(photos) !== JSON.stringify(initiales);
+  useEffect(() => {
+    onChange?.(photos);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- remonte seulement quand la liste change
+  }, [photos]);
 
   async function ajouter(fichiers: FileList | File[]) {
     const liste = [...fichiers].slice(0, 20);
@@ -27,7 +34,7 @@ export function Photos({ id, initiales, couleurs }: { id: string; initiales: Pho
     await Promise.all(
       liste.map(async (f) => {
         try {
-          const url = await televerserImage("products", id, f, recadrer);
+          const url = await televerserImage("products", id ?? dossier ?? "nouveau", f, recadrer);
           setPhotos((p) => [...p, { url, color_name: null }]);
         } catch (e) {
           toast.error(e instanceof Error ? e.message : "Envoi impossible.");
@@ -40,6 +47,7 @@ export function Photos({ id, initiales, couleurs }: { id: string; initiales: Pho
 
   const enregistrer = () =>
     demarrer(async () => {
+      if (!id) return;
       const r = await enregistrerPhotos(id, photos);
       if (!r.ok) return void toast.error(r.message);
       toast.success("Photos enregistrées");
@@ -90,9 +98,11 @@ export function Photos({ id, initiales, couleurs }: { id: string; initiales: Pho
           )}
         />
       )}
-      <button type="button" disabled={!modifie || enCours || envoi > 0} onClick={enregistrer} className="h-11 self-start rounded-[10px] bg-or-grad px-5 font-semibold text-[#1A1407] disabled:opacity-40">
+      {id && (
+        <button type="button" disabled={!modifie || enCours || envoi > 0} onClick={enregistrer} className="h-11 self-start rounded-[10px] bg-or-grad px-5 font-semibold text-[#1A1407] disabled:opacity-40">
         Enregistrer les photos
       </button>
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/supabase/server";
 import { lireCsv } from "@/lib/csv";
+import { slugifier } from "@/lib/slug";
 
 type R<T = object> = ({ ok: true } & T) | { ok: false; message: string };
 const echec = (message: string) => ({ ok: false as const, message });
@@ -11,8 +12,6 @@ const URL_STOCKAGE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/
 // N'accepte que des fichiers de nos buckets (ou les illustrations locales)
 const urlMedia = z.string().max(500).refine((u) => u.startsWith(URL_STOCKAGE) || /^\/produits\/[\w-]+\.svg$/.test(u), "Fichier non autorisé");
 
-const slugifier = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
 const rafraichir = (slug?: string) => {
   revalidatePath("/admin/produits", "layout");
@@ -23,7 +22,7 @@ const rafraichir = (slug?: string) => {
 const schemaProduit = z
   .object({
     name: z.string().trim().min(2, "Nom obligatoire").max(120),
-    slug: z.string().trim().max(80).regex(/^[a-z0-9-]*$/, "Slug : minuscules, chiffres et tirets"),
+    slug: z.string().trim().max(120), // nettoyé par slugifier() : espaces et accents acceptés
     description: z.string().trim().max(4000),
     details: z.string().trim().max(2000),
     category_id: z.union([z.literal(""), z.uuid()]),
@@ -45,7 +44,7 @@ export async function enregistrerProduit(id: string | null, donnees: DonneesProd
   if (id && !uuid.safeParse(id).success) return echec("Produit invalide.");
   const ligne = {
     ...d.data,
-    slug: d.data.slug || slugifier(d.data.name),
+    slug: slugifier(d.data.slug || d.data.name),
     description: d.data.description || null,
     details: d.data.details || null,
     category_id: d.data.category_id || null,
@@ -53,6 +52,14 @@ export async function enregistrerProduit(id: string | null, donnees: DonneesProd
     compare_at_price: d.data.compare_at_price === "" ? null : Number(d.data.compare_at_price),
     weight_grams: d.data.weight_grams === "" ? null : Number(d.data.weight_grams),
   };
+  if (!id) {
+    const base = slugifier(ligne.slug) || "produit";
+    const { data: pris } = await supabase.from("products").select("slug").like("slug", `${base}%`);
+    const existants = new Set((pris ?? []).map((p) => p.slug));
+    let n = 2;
+    ligne.slug = base;
+    while (existants.has(ligne.slug)) ligne.slug = `${base}-${n++}`;
+  }
   const req = id ? supabase.from("products").update(ligne).eq("id", id) : supabase.from("products").insert(ligne);
   const { data, error } = await req.select("id, slug").single();
   if (error) return echec(error.code === "23505" ? "Ce slug existe déjà : choisissez-en un autre." : error.message);

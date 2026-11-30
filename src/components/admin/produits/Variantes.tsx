@@ -1,17 +1,20 @@
 "use client";
 import { Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { enregistrerVariantes } from "@/actions/admin-produits";
 import { comparerTailles } from "@/lib/format";
 
-type V = { id?: string; color_name: string; color_hex: string; size: string; stock: number; sku: string | null };
+export type V = { id?: string; color_name: string; color_hex: string; size: string; stock: number; sku: string | null };
 const TAILLES_VETEMENTS = ["XS", "S", "M", "L", "XL", "XXL"];
 const POINTURES = ["38", "39", "40", "41", "42", "43", "44", "45"];
 
-/** Grille couleur × taille avec stock éditable. Une case vide = variante inexistante. */
-export function Variantes({ id, initiales }: { id: string; initiales: V[] }) {
+/**
+ * Grille couleur × taille avec stock éditable. Une case vide = variante inexistante.
+ * Sans `id` (produit pas encore créé), la grille remonte ses variantes via `onChange` et n'a pas de bouton propre.
+ */
+export function Variantes({ id, initiales, onChange }: { id: string | null; initiales: V[]; onChange?: (l: V[]) => void }) {
   const router = useRouter();
   const [couleurs, setCouleurs] = useState(() => [...new Map(initiales.map((v) => [v.color_name, v.color_hex]))]);
   const [tailles, setTailles] = useState(() => [...new Set(initiales.map((v) => v.size))].sort(comparerTailles));
@@ -20,20 +23,35 @@ export function Variantes({ id, initiales }: { id: string; initiales: V[] }) {
   const [nouvelleTaille, setNouvelleTaille] = useState("");
   const [enCours, demarrer] = useTransition();
 
-  const ajouterTaille = (t: string) => t.trim() && !tailles.includes(t.trim()) && setTailles((l) => [...l, t.trim().toUpperCase()]);
+  const [stockPourTout, setStockPourTout] = useState("10");
+  const ajouterTaille = (t: string) => t.trim() && !tailles.includes(t.trim().toUpperCase()) && setTailles((l) => [...l, t.trim().toUpperCase()]);
+  const ajouterCouleur = () => {
+    const n = nouvelleCouleur.nom.trim();
+    if (n && !couleurs.some(([c]) => c.toLowerCase() === n.toLowerCase())) setCouleurs((l) => [...l, [n.charAt(0).toUpperCase() + n.slice(1), nouvelleCouleur.hex]]);
+    setNouvelleCouleur((c) => ({ ...c, nom: "" }));
+  };
+  const liste = (): V[] => {
+    const l: V[] = [];
+    for (const [nom, hex] of couleurs)
+      for (const t of tailles) {
+        const s = stock[`${nom}|${t}`];
+        if (s === undefined || s === "") continue;
+        const ex = initiales.find((v) => v.color_name === nom && v.size === t);
+        l.push({ id: ex?.id, color_name: nom, color_hex: hex, size: t, stock: Math.max(0, Math.trunc(Number(s) || 0)), sku: ex?.sku ?? null });
+      }
+    return l;
+  };
+  // Mode création : la page parente enregistre les variantes juste après le produit
+  useEffect(() => {
+    onChange?.(liste());
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- liste() dépend exactement de ces trois états
+  }, [couleurs, tailles, stock]);
   const enregistrer = () =>
     demarrer(async () => {
-      const liste: V[] = [];
-      for (const [nom, hex] of couleurs)
-        for (const t of tailles) {
-          const s = stock[`${nom}|${t}`];
-          if (s === undefined || s === "") continue;
-          const ex = initiales.find((v) => v.color_name === nom && v.size === t);
-          liste.push({ id: ex?.id, color_name: nom, color_hex: hex, size: t, stock: Math.max(0, Math.trunc(Number(s) || 0)), sku: ex?.sku ?? null });
-        }
-      const r = await enregistrerVariantes(id, liste);
+      if (!id) return;
+      const r = await enregistrerVariantes(id, liste());
       if (!r.ok) return void toast.error(r.message);
-      toast.success(`${liste.length} variante(s) enregistrée(s)`);
+      toast.success("Variantes enregistrées");
       router.refresh();
     });
 
@@ -41,10 +59,10 @@ export function Variantes({ id, initiales }: { id: string; initiales: V[] }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex flex-col gap-1 text-xs text-muet">Couleur
-          <input value={nouvelleCouleur.nom} onChange={(e) => setNouvelleCouleur((c) => ({ ...c, nom: e.target.value }))} placeholder="Noir" className="h-10 w-32 rounded-[8px] border border-ligne bg-noir-3 px-2 text-sm text-texte" />
+          <input value={nouvelleCouleur.nom} onChange={(e) => setNouvelleCouleur((c) => ({ ...c, nom: e.target.value }))} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); ajouterCouleur(); } }} placeholder="Noir" className="h-10 w-32 rounded-[8px] border border-ligne bg-noir-3 px-2 text-sm text-texte" />
         </label>
         <input type="color" aria-label="Teinte" value={nouvelleCouleur.hex} onChange={(e) => setNouvelleCouleur((c) => ({ ...c, hex: e.target.value }))} className="h-10 w-12 rounded-[8px] border border-ligne bg-noir-3" />
-        <button type="button" onClick={() => { const n = nouvelleCouleur.nom.trim(); if (n && !couleurs.some(([c]) => c === n)) setCouleurs((l) => [...l, [n, nouvelleCouleur.hex]]); setNouvelleCouleur((c) => ({ ...c, nom: "" })); }}
+        <button type="button" onClick={ajouterCouleur}
           className="flex h-10 items-center gap-1 rounded-[8px] border border-ligne px-3 text-sm"><Plus className="size-4" /> Couleur</button>
         <span className="mx-2 h-8 w-px bg-ligne" />
         <label className="flex flex-col gap-1 text-xs text-muet">Taille
@@ -96,8 +114,17 @@ export function Variantes({ id, initiales }: { id: string; initiales: V[] }) {
       ) : (
         <p className="text-sm text-muet">Ajoutez au moins une couleur et une taille.</p>
       )}
+      {couleurs.length > 0 && tailles.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <label className="flex items-center gap-2 text-muet">Mettre
+            <input inputMode="numeric" value={stockPourTout} onChange={(e) => setStockPourTout(e.target.value.replace(/\D/g, "").slice(0, 5))} aria-label="Stock pour toutes les cases" className="h-10 w-16 rounded-[8px] border border-ligne bg-noir-3 text-center text-texte" />
+          </label>
+          <button type="button" onClick={() => setStock((s) => ({ ...s, ...Object.fromEntries(couleurs.flatMap(([c]) => tailles.map((t) => [`${c}|${t}`, stockPourTout || "0"]))) }))}
+            className="h-10 rounded-[8px] border border-ligne px-3">dans toutes les cases</button>
+        </div>
+      )}
       <p className="text-xs text-muet">Case vide = combinaison inexistante · 0 = épuisée (taille barrée sur le site) · 1 à 3 = « Plus que X pièces ».</p>
-      <button type="button" disabled={enCours} onClick={enregistrer} className="h-11 self-start rounded-[10px] bg-or-grad px-5 font-semibold text-[#1A1407] disabled:opacity-40">Enregistrer les variantes</button>
+      {id && <button type="button" disabled={enCours} onClick={enregistrer} className="h-11 self-start rounded-[10px] bg-or-grad px-5 font-semibold text-[#1A1407] disabled:opacity-40">Enregistrer les variantes</button>}
     </div>
   );
 }

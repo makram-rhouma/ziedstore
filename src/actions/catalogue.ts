@@ -1,5 +1,5 @@
 "use server";
-import { lireFiltres, rechercherProduits } from "@/lib/catalogue";
+import { getProduitsParIds, lireFiltres, rechercherProduits } from "@/lib/catalogue";
 import { supabasePublic } from "@/lib/supabase/public";
 
 /** Page suivante du catalogue (chargement infini). Les filtres sont relus et bornés côté serveur. */
@@ -21,4 +21,10 @@ export async function rechercheRapide(q: string) {
     id: p.id, name: p.name, slug: p.slug, price: p.price,
     image: [...p.images].sort((a, b) => a.position - b.position)[0]?.url ?? "/produits/hoodie-noir.svg",
   }));
+}
+
+/** Cartes produit pour une liste d'ids (favoris). */
+export async function produitsParIds(ids: string[]) {
+  const sures = ids.filter((i) => /^[0-9a-f-]{36}$/i.test(i)).slice(0, 60);
+  return sures.length ? getProduitsParIds(sures) : [];
 }

@@ -31,6 +31,11 @@ export async function getProduitsCartes(opts: { limite?: number; vedette?: boole
   return (data as unknown as ProduitCarte[]).map(trier);
 }
 
+export async function getProduitsParIds(ids: string[]): Promise<ProduitCarte[]> {
+  const { data } = await supabase.from("products").select(SELECT_CARTE).eq("is_published", true).in("id", ids);
+  return (data as unknown as ProduitCarte[]).map(trier);
+}
+
 /** Meilleures ventes réelles ; à défaut (boutique neuve), les produits mis en avant. */
 export async function getMeilleuresVentes(limite = 4): Promise<ProduitCarte[]> {
   const { data: top } = await supabase.rpc("meilleures_ventes", { p_limit: limite });

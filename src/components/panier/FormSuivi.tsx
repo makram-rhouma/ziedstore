@@ -22,7 +22,7 @@ const LIBELLES: Record<string, string> = {
   retournee: "Retournée",
 };
 
-export function FormSuivi() {
+export function FormSuivi({ numero = "" }: { numero?: string }) {
   const [res, setRes] = useState<Awaited<ReturnType<typeof suivreCommande>> | undefined>();
   const [enCours, demarrer] = useTransition();
 
@@ -35,11 +35,11 @@ export function FormSuivi() {
       >
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Numéro de commande
-          <input name="numero" required placeholder="ZS-1042" autoCapitalize="characters" className="h-12 rounded-[10px] border border-black/15 px-3.5 font-normal uppercase" />
+          <input name="numero" required defaultValue={numero} placeholder="ZS-1042" autoCapitalize="characters" className="h-12 rounded-[10px] border border-black/15 px-3.5 font-normal uppercase" />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Téléphone
-          <input name="tel" required type="tel" inputMode="numeric" placeholder="22 123 456" className="h-12 rounded-[10px] border border-black/15 px-3.5 font-normal" />
+          <input name="tel" required autoFocus={!!numero} type="tel" inputMode="numeric" placeholder="22 123 456" className="h-12 rounded-[10px] border border-black/15 px-3.5 font-normal" />
         </label>
         <button disabled={enCours} className="h-12 rounded-[12px] bg-encre font-semibold text-white disabled:opacity-60 sm:col-span-2">
           {enCours ? "Recherche…" : "Suivre ma commande"}

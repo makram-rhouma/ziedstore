@@ -166,3 +166,6 @@ body {
 /* View Transition carte → fiche produit */
 ::view-transition-group(produit-photo) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+
+/* Lignes / cartes de l'admin qui apparaissent en cascade */
+@keyframes apparaitre { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
